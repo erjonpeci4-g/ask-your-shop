@@ -1,6 +1,7 @@
 """Builds the shops and the questions.
 
 python -m make.build shops     40 training shops, 8 fresh ones for testing, 3 unseen originals (all with twins)
+python -m make.build exports    12 more training shops shaped like till exports
 python -m make.build spider    the open benchmark part
 
 Every answer is worked out twice, once in pandas from the receipt lines and once by the query, and kept only if both agree.
@@ -15,7 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 from make import families as F
-from make.shops import OUT, RAW, SOURCES, bread, build, coffee, original, vending
+from make.shops import OUT, RAW, SOURCES, bread, build, coffee, export, original, vending
 from shop.guard import Failed, Refused, connect, run
 from train.reward import matches
 
@@ -63,6 +64,10 @@ def ask(s, tw, plan, r, test):
                 a = f(s, r)
                 if a is None:
                     continue
+                if s.at.get("order_id", ("", ""))[1] == "rowid" and test is None:  # every row is a sale of its own
+                    a.sql = a.sql.replace("COUNT(DISTINCT rowid)", "COUNT(*)")
+                if test is None:
+                    a.sql = a.sql.replace("SUM(1)", "COUNT(*)")
                 both = checked(a, s, tw, con, con2)
                 if isinstance(both, str):
                     lost[both] = lost.get(both, 0) + 1
@@ -84,6 +89,8 @@ def one_shop(job):
     r = random.Random(seed)
     if name in ("vending", "coffee", "bread"):
         s, tw = original(name, dict(vending=vending, coffee=coffee, bread=bread)[name]())
+    elif test is None:
+        s, tw = export(name, SOURCES[name.split("_")[0]](r), r)
     else:
         source = name.split("_")[0]
         s, tw = build(name, SOURCES[source](r), r)
@@ -114,6 +121,22 @@ def shops():
     print("left out:", lost)
 
 
+def exports():
+    """12 more training shops in the shape of a till export. The test sets are not touched."""
+    plans = dict(sft=dict(shown=76, cannot=8), rl=dict(shown=26, result=34, cannot=6))
+    jobs = [(f"{n}_x{i}", 7000 + 100 * k + i, plans, None) for k, n in enumerate(SOURCES) for i in range(3)]
+    all_ = {}
+    with ProcessPoolExecutor(6) as pool:
+        for got in pool.map(one_shop, jobs):
+            for k, (items, lost) in got.items():
+                all_.setdefault(k, []).extend(items)
+    for k, items in all_.items():
+        for i, x in enumerate(items):
+            x["id"] = f"{k}-x{i}"
+        (Q / f"{k}_exports.json").write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+        print(k, len(items), pd.Series([x["family"] for x in items]).value_counts().to_dict())
+
+
 def spider():
     from make.get_spider import SHOPLIKE
     r = random.Random(5)
@@ -138,4 +161,4 @@ def spider():
 
 
 if __name__ == "__main__":
-    dict(shops=shops, spider=spider)[sys.argv[1]]()
+    dict(shops=shops, exports=exports, spider=spider)[sys.argv[1]]()

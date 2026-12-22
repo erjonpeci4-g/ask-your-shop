@@ -438,3 +438,66 @@ def original(name, frame, out=OUT):
         made.append(Shop(name, str(path), frame["when"].max().strftime("%Y-%m-%d"), {k: ("l", v) for k, v in at.items()}, {"l": file.stem},
                          unclear=["customer"] if name == "vending" else [], frame=d))
     return made
+
+
+# ---------------------------------------------------------------- till exports: one table, one row for each thing sold
+
+def export(name, frame, rng, out=OUT):
+    """What many tills give out: no quantity (a row is one thing sold), often no order number, sometimes no price.
+
+    Added after the practice shop (vending) showed that no training shop looked like this.
+    """
+    d = frame.copy()
+    for f in ("supplier", "customer", "city", "region", "staff", "stock", "reorder", "cost", "discount"):
+        if f in d and (f in ("stock", "reorder", "cost", "discount") or rng.random() < 0.5):
+            d = d.drop(columns=f)
+    d = d.dropna().drop_duplicates(["order_id", "product"])
+    if "category" in d:
+        d["category"] = d.groupby("product").category.transform("first")
+    days = d["when"].dt.normalize()
+    cut = days.min() + (days.max() - days.min()) * rng.uniform(0.55, 1.0)
+    d = d[days <= cut.normalize()].tail(7000).reset_index(drop=True)
+    if rng.random() < 0.6:
+        pay = {o: rng.choice(["card", "card", "cash"]) for o in d.order_id.unique()}
+        d["payment"] = d.order_id.map(pay)
+    numbered, priced = rng.random() < 0.4, rng.random() < 0.75
+    timed = d["when"].dt.strftime("%H:%M").nunique() > 5
+    look = rng.choice(["one", "two", "both"]) if timed else "one"  # date with time, date and time apart, or a date and a full stamp
+    S, W, seed = styler(rng), {k: rng.choice(v) for k, v in WORDS.items()}, rng.randint(0, 10**9)
+    W["price"] = rng.choice(["price", "amount", "money", "total", "paid", "value"])
+    order = ["when", "product", "category", "customer", "city", "country", "region", "staff", "payment"] + (["price"] if priced else [])
+    order = [f for f in order if f in d]
+    rng.shuffle(order)
+    made = []
+    for twin in (False, True):
+        x = shake(d, seed) if twin else d.copy()
+        x = x.loc[x.index.repeat(x.qty.clip(upper=3))].reset_index(drop=True)
+        x["qty"] = 1
+        if not numbered:
+            x["order_id"] = range(1, len(x) + 1)
+        at, cols = {"qty": "1", "order_id": "rowid"}, {}
+        if numbered:
+            cols[S(W["order_id"])] = x.order_id
+            at["order_id"] = q(S(W["order_id"]))
+        for f in order:
+            n = S(W[f])
+            if f == "when":
+                date, stamp = x["when"].dt.strftime("%Y-%m-%d"), x["when"].dt.strftime("%Y-%m-%d %H:%M:%S")
+                cols[n] = stamp if look == "one" and timed else date
+                at["when"], at["day"] = q(n), f"date({q(n)})" if look == "one" and timed else q(n)
+                if look != "one":
+                    cols[S("time" if look == "two" else "full_time")] = x["when"].dt.strftime("%H:%M") if look == "two" else stamp
+                    at["when"] = q(S("full_time")) if look == "both" else q(n)
+            else:
+                cols[n] = x[f]
+                at[f] = q(n)
+        if priced:
+            at["revenue"], x["revenue"] = at["price"], x.price
+        table = S(W["flat"])
+        path = out / f"{name}{'.twin' if twin else ''}.sqlite"
+        path.unlink(missing_ok=True)
+        con = sqlite3.connect(path)
+        pd.DataFrame(cols).to_sql(table, con, index=False)
+        con.close()
+        made.append(Shop(name, str(path), d["when"].max().strftime("%Y-%m-%d"), {k: ("l", v) for k, v in at.items()}, {"l": q(table)}, frame=x))
+    return made

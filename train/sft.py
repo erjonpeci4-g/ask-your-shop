@@ -1,6 +1,7 @@
 """Stage 1, supervised: the model is shown right queries for the 'shown' kinds of question, and refusals.
 
-sh gpu.sh train.sft <out folder> [minutes]    (run it again to go on from the last checkpoint)
+sh gpu.sh train.sft <out folder> [minutes]            (run it again to go on from the last checkpoint)
+sh gpu.sh train.sft <out folder> <minutes> <adapter>   top-up: till exports, mixed with as many earlier questions
 """
 import math
 import random
@@ -43,11 +44,15 @@ if __name__ == "__main__":
     out, minutes = sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else 85
     from pathlib import Path
     last = Path(out) / "last.safetensors"
-    model, layers, asker = open_model(BASE, last if last.exists() else None)
+    begin = sys.argv[3] if len(sys.argv) > 3 else None
+    model, layers, asker = open_model(BASE, last if last.exists() else begin)
     params = [p for l in layers.values() for p in (l.a, l.b)]
     opt = torch.optim.AdamW(params, lr=LR, weight_decay=0.01)
     first, _ = load_state(out, opt)
     items = load("sft") + load("spider_sft")
+    if begin:
+        extra, EPOCHS, LR = load("sft_exports"), 1, 6e-5
+        items = extra + random.Random(0).sample(items, len(extra))
     plan = [p for e in range(EPOCHS) for p in packs(items, asker.ids, random.Random(e))]
     steps, dev = len(plan) // GROUP, load("dev")
     print(f"{len(items)} questions, {len(plan)} packs, {steps} steps, from step {first}", flush=True)

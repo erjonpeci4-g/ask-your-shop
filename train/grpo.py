@@ -30,7 +30,7 @@ PROBE = Path("data/questions/rl_probe.json")
 
 
 def questions():
-    return [x | {"question": casual(x["question"], x["id"])} for x in load("rl")]
+    return [x | {"question": casual(x["question"], x["id"])} for x in load("rl") + load("rl_exports")]
 
 
 def probe(adapter):
