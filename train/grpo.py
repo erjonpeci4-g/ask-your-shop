@@ -67,6 +67,13 @@ def pick(items, rate, r):
     return out
 
 
+def loss(scores, old, advantage):
+    """All three per word: its log likelihood now, when it was written, and the advantage of the try it belongs to."""
+    ratio = torch.exp(scores - old)
+    gain = torch.min(ratio * advantage, ratio.clamp(1 - CLIP, 1 + CLIP) * advantage).sum()
+    return -gain / (USUAL * TRIES * SHOPS * EACH)
+
+
 def run(adapter, out, steps, minutes, pay):
     out = Path(out)
     last = out / "last.safetensors"
@@ -114,10 +121,7 @@ def run(adapter, out, steps, minutes, pay):
             for i, (p, adv) in enumerate(packs):
                 scores, which = word_scores(model, p)
                 old.setdefault(i, scores.detach())
-                ratio = torch.exp(scores - old[i])
-                a = adv[which]
-                gain = torch.min(ratio * a, ratio.clamp(1 - CLIP, 1 + CLIP) * a).sum()
-                (-gain / (USUAL * TRIES * SHOPS * EACH)).backward()
+                loss(scores, old[i], adv[which]).backward()
             norm = torch.nn.utils.clip_grad_norm_(params, 0.5)
             opt.step()
             opt.zero_grad(set_to_none=True)

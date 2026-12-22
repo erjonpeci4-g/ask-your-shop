@@ -54,6 +54,8 @@ Left out: a French bakery set, Olist and BikeStores, because their licences are 
 - **GRPO is written out here,** not taken from a library: one 6 GB card must write and learn in turn, and reading a shop's tables once for all tries saves most of the work.
 - **The advantage is not divided by the group's spread and there is no KL term.** Later papers (Dr. GRPO, DAPO) found the first biased and the second unneeded at a low learning rate.
 - **No paraphrases by another model.** The download of a larger Qwen was too slow on this network. Instead the last two wordings of every kind are kept for the tests, and reinforcement learning uses hurried typing (no capitals, slips).
+- **Qwen3-1.7B was chosen without a contest.** Qwen2.5-Coder-1.5B was meant to be tried next to it, but the shared network gave about 0.1 MB/s for a 3 GB file. Qwen3-1.7B was already on the laptop, fits in 16 bit with room to train, and its licence allows sharing the result.
+- **Libraries are kept offline** (`HF_HUB_OFFLINE`). Transformers tried to fetch optional code from the internet while training, which hung the first run and would have broken the promise that nothing leaves the laptop.
 
 ## Results
 
