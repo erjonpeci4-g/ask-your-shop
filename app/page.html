@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask Your Shop</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23fff' d='M3 14h26v15H3z'/><path fill='%23e8432a' d='M2 4h7v12a3.5 3.5 0 0 1-7 0zM16 4h7v12a3.5 3.5 0 0 1-7 0z'/><path fill='%23fff' d='M9 4h7v12a3.5 3.5 0 0 1-7 0zM23 4h7v12a3.5 3.5 0 0 1-7 0z'/></svg>">
+<style>
+@font-face{font-family:Archivo;src:url(/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+:root{--press:#d93a20;--deep:#b52c15;--check:#ffc629;--ink:#15181b;--soft:#5b6369;--tile:#fff;--grout:#e6eaed;--wall:#f7f9fa;--stripe:56px}
+*{box-sizing:border-box;margin:0}
+html{scrollbar-gutter:stable}
+body{color:var(--ink);font:500 17px/1.45 Archivo,"Segoe UI",sans-serif;min-height:100vh;background:var(--wall)
+  linear-gradient(var(--grout) 2px,transparent 2px) 0 0/100% 72px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:repeating-linear-gradient(90deg,var(--grout) 0 2px,transparent 2px 144px)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+/* the awning */
+.awning{height:92px;filter:drop-shadow(0 5px 0 #0000001f);background:
+  repeating-linear-gradient(90deg,var(--press) 0 var(--stripe),#fff var(--stripe) calc(2*var(--stripe)));
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 27px) no-repeat,radial-gradient(circle at 50% 0,#000 27.5px,transparent 28px) bottom left/var(--stripe) 28px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 27px) no-repeat,radial-gradient(circle at 50% 0,#000 27.5px,transparent 28px) bottom left/var(--stripe) 28px repeat-x}
+main{max-width:1080px;margin:0 auto;padding:44px 32px 90px}
+h1{font-weight:900;font-stretch:118%;letter-spacing:-.035em;line-height:.95}
+.press{background:var(--press);color:#fff;border:0;font-weight:750;padding:0 26px;height:58px;font-size:19px}
+.press:hover{background:var(--deep)}.press:disabled{background:#a8aeb2;cursor:default}
+.b{background:var(--tile);border:2px solid var(--ink);padding:0 15px;height:42px;font-weight:600;display:inline-flex;align-items:center;cursor:pointer;color:var(--ink)}
+.b:hover,.b[aria-expanded=true]{background:var(--ink);color:#fff}
+label.b:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+/* start */
+#start h1{font-size:clamp(54px,10.6vw,124px);margin:26px 0 30px -4px}
+#start p{font-size:clamp(20px,2.4vw,26px);line-height:1.35;max-width:27em;margin-bottom:38px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#start .b{height:58px;font-size:19px;padding:0 24px}
+.kinds{color:var(--soft);margin-top:18px}
+/* asking */
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:30px}
+.top h1{font-size:30px;margin-right:auto}
+form{display:flex;border:4px solid var(--ink);background:var(--tile)}
+form:focus-within{box-shadow:0 0 0 4px #15181b22}
+form input{flex:1;min-width:0;border:0;padding:0 20px;height:72px;font-size:24px;font-weight:600;outline:0;background:none}
+form input::placeholder{color:#8b9398;font-weight:500}
+form .press{height:72px;padding:0 38px;font-size:22px}
+.under{display:flex;flex-wrap:wrap;gap:8px 10px;margin:16px 0 40px;align-items:center}
+.under .b{height:auto;min-height:38px;padding:7px 13px;font-size:16px;text-align:left;border-width:1.5px}
+.data{background:var(--tile);border:2px solid var(--ink);padding:22px 24px;margin:16px 0 26px}
+.data h3{font-size:18px;font-weight:750}.data p{color:var(--soft);margin:3px 0 16px;overflow-wrap:anywhere}
+.data label{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-weight:650}
+.data input{border:2px solid var(--ink);height:40px;padding:0 10px;background:#fff}
+/* an answer */
+.card{background:var(--tile);border:4px solid var(--ink);margin-bottom:30px}
+.card>h2{font-size:21px;font-weight:650;padding:18px 26px 0;line-height:1.3}
+.say{padding:4px 26px 22px}
+.big{font-weight:850;font-stretch:78%;letter-spacing:-.025em;line-height:1;font-size:clamp(64px,13vw,148px);margin:10px 0 2px;overflow-wrap:anywhere}
+.big.name{font-stretch:88%;font-size:clamp(40px,7.6vw,84px);text-wrap:balance}
+.also{font-size:22px;font-weight:600}.also span{color:var(--soft);font-weight:500}
+.found{font-weight:850;font-stretch:78%;font-size:58px;line-height:1.05;letter-spacing:-.02em;margin:8px 0 12px}
+.warn{background:var(--check);padding:12px 26px;font-weight:650;border-bottom:4px solid var(--ink)}
+.no{font-size:clamp(28px,4vw,42px);font-weight:800;font-stretch:92%;letter-spacing:-.02em;line-height:1.1;margin:10px 0 8px}
+.why{font-size:19px;color:var(--soft)}
+table{border-collapse:collapse;width:100%}
+th{font-weight:600;color:var(--soft);font-size:15px;text-align:left;padding:4px 14px 6px 0;vertical-align:bottom}
+td{padding:7px 14px 7px 0;border-top:1.5px solid var(--grout);vertical-align:middle}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td.n{font-weight:700}
+.bar{width:42%;padding-right:0}.bar i{display:block;height:20px;background:var(--ink);min-width:2px}
+.names{columns:3 240px;column-gap:30px}.names div{padding:6px 0;border-top:1.5px solid var(--grout);break-inside:avoid}
+.cols{display:flex;align-items:flex-end;gap:clamp(3px,1vw,14px);height:250px;margin-top:14px}
+.cols div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.cols i{display:block;background:var(--ink);margin:4px 0 7px;min-height:2px}.cols span{font-weight:500;color:var(--soft);white-space:nowrap}
+.more{margin-top:14px}
+.proof{border-top:2px solid var(--grout);padding:15px 26px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.proof ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;margin-right:auto;font-size:16px;color:var(--soft)}
+.proof b{color:var(--ink);font-weight:650}
+.open{border-top:2px solid var(--grout);padding:16px 26px 22px;overflow:auto;max-height:420px;font-size:15px}
+.open table{white-space:nowrap}pre{font:15px/1.5 Consolas,"Cascadia Mono",Menlo,monospace;white-space:pre-wrap}
+.busy{padding:0 26px 26px}.busy i{display:block;border:0;height:14px;margin-top:18px;background:repeating-linear-gradient(90deg,var(--press) 0 28px,#fff 28px 56px) 0 0/56px;animation:roll 1s linear infinite}
+@keyframes roll{to{background-position:56px 0}}
+#say{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 20px;z-index:5;max-width:92vw}
+@media(max-width:700px){:root{--stripe:38px}.awning{height:66px}
+  .awning{-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 18px) no-repeat,radial-gradient(circle at 50% 0,#000 18.5px,transparent 19px) bottom left/38px 19px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 18px) no-repeat,radial-gradient(circle at 50% 0,#000 18.5px,transparent 19px) bottom left/38px 19px repeat-x}
+  main{padding:26px 16px 70px}.top{gap:8px}.top h1{flex-basis:100%;font-size:27px}
+  form{flex-direction:column}form input{height:62px;flex:none;font-size:19px;padding:0 14px}form .press{height:56px}
+  .card>h2,.say{padding-left:16px;padding-right:16px}.proof,.open,.warn{padding-left:16px;padding-right:16px}
+  .bar{width:24%}td,th{padding-right:9px}.cols{height:190px}.cols div{font-size:12px}#start .row>*{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<main>
+<section id="start" hidden>
+  <h1>Ask Your Shop</h1>
+  <p>Ask about your sales in plain words and get the number, with the rows it came from. Your data stays on this computer.</p>
+  <div class="row">
+    <button class="press" data-do="example">Try the example coffee shop</button>
+    <label class="b">Use my own sales files<input type="file" multiple accept=".csv,.tsv,.txt,.xlsx,.xlsm"></label>
+  </div>
+  <p class="kinds" style="font-size:16px">CSV or Excel, with one heading row</p>
+</section>
+<section id="shop" hidden>
+  <div class="top">
+    <h1>Ask Your Shop</h1>
+    <button class="b" data-do="data" aria-expanded="false" id="name"></button>
+    <button class="b" data-do="close">Change shop</button>
+  </div>
+  <form id="form"><input id="q" autocomplete="off" maxlength="300" aria-label="Your question" placeholder="Which products sold less than last month?"><button class="press" id="go">Ask</button></form>
+  <div class="data" id="data" hidden></div>
+  <div class="under" id="ideas"></div>
+  <div id="answers" aria-live="polite"></div>
+</section>
+</main>
+<div id="say" role="status" hidden></div>
+<script>
+const $ = id => document.getElementById(id)
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`)
+const EXAMPLES = ['Which products sold less than last month?', 'How much money did we make in May?', 'Top 5 products by sales this month?', 'Show sales by month in 2023', 'What sells best in Astoria?', 'How much profit did we make in May?']
+const OWN = ['How much did we sell last month?', 'What are our 10 best-selling products?', 'Which products sold less than last month?', 'Show sales by month this year']
+const MONTHS = 'January February March April May June July August September October November December'.split(' ')
+let S = null, busy = '', open = {}
+
+async function api(url, method = 'GET', body) {
+  const json = body && !(body instanceof FormData)
+  const r = await fetch('/api/' + url, {method, body: json ? JSON.stringify(body) : body, headers: json ? {'Content-Type': 'application/json'} : {}})
+  const d = await r.json().catch(() => ({}))
+  if (!r.ok) throw Error(typeof d.detail === 'string' ? d.detail : 'Something went wrong. Try again.')
+  return d
+}
+const tell = t => { $('say').textContent = t; $('say').hidden = false; clearTimeout(tell.t); tell.t = setTimeout(() => $('say').hidden = true, 6000) }
+
+const day = v => { const [y, m, d] = v.slice(0, 10).split('-'); return `${+d} ${MONTHS[m - 1]} ${y}` }
+const nice = v => {
+  if (v === null || v === '') return '–'
+  if (typeof v === 'number') return v.toLocaleString('en-GB', Number.isInteger(v) ? {} : Math.abs(v) >= 1000 ? {maximumFractionDigits: 0} : {minimumFractionDigits: 2, maximumFractionDigits: 2})
+  if (/^\d{4}-\d\d-\d\d( 00:00:00)?$/.test(v)) return day(v)
+  if (/^\d{4}-\d\d-\d\d /.test(v)) return day(v) + ', ' + v.slice(11, 16)
+  if (/^\d{4}-\d\d$/.test(v)) return MONTHS[v.slice(5) - 1] + ' ' + v.slice(0, 4)
+  return String(v)
+}
+const plain = t => esc(t.replace(/\d{4}-\d\d(-\d\d)?/g, nice))
+const isNum = (a, j) => a.rows.every(r => r[j] === null || typeof r[j] === 'number') && a.rows.some(r => r[j] !== null)
+
+function show(a, i) {
+  const {rows, columns} = a, w = columns.length
+  if (!rows.length) return '<p class="no">Nothing matches.</p>'
+  if (rows.length === 1 && rows[0].every(v => v === null)) return '<p class="no">Nothing matches.</p>'
+  if (rows.length === 1) {
+    const [v, ...rest] = rows[0], pct = columns[0] === 'Percent' && typeof v === 'number'
+    return `<p class="big ${typeof v === 'number' ? '' : 'name'}">${esc(nice(v))}${pct ? '%' : ''}</p>` +
+      (rest.length ? `<p class="also">${rest.map((x, j) => `<span>${esc(columns[j + 1])}</span> ${esc(nice(x))}`).join(' &nbsp; ')}</p>` : '')
+  }
+  const nums = columns.map((_, j) => j).filter(j => isNum(a, j)), head = `<p class="found">${a.more ? 'More than ' : ''}${rows.length.toLocaleString('en-GB')} found</p>`
+  if (w === 2 && nums.length === 1 && nums[0] === 1 && rows.length <= 14 && rows.every(r => /^\d{4}-\d\d(-\d\d)?/.test(r[0]))) {
+    const top = Math.max(...rows.map(r => r[1]))
+    return `<div class="cols">${rows.map(r => `<div>${esc(r[1].toLocaleString('en-GB', {maximumFractionDigits: 0}))}<i style="height:${78 * r[1] / top}%"></i><span>${esc(r[0].length > 7 ? +r[0].slice(8, 10) + ' ' + MONTHS[r[0].slice(5, 7) - 1].slice(0, 3) : MONTHS[r[0].slice(5, 7) - 1].slice(0, 3))}</span></div>`).join('')}</div>`
+  }
+  const all = open[i + 'all'], cut = all ? rows : rows.slice(0, 10)
+  const more = rows.length > 10 ? `<button class="b more" data-open="${i}all">${all ? 'Show fewer' : `Show all ${rows.length}`}</button>` : ''
+  if (w === 1 && !nums.length) return head + `<div class="names">${cut.map(r => `<div>${esc(nice(r[0]))}</div>`).join('')}</div>` + more
+  const b = nums.length === 1 && nums[0] > 0 && rows.every(r => r[nums[0]] >= 0) ? nums[0] : -1, top = b < 0 ? 0 : Math.max(...rows.map(r => r[b]))
+  return (rows.length > 10 ? head : '<div style="height:10px"></div>') + `<table><tr>${columns.map((c, j) => `<th class="${nums.includes(j) ? 'n' : ''}">${esc(c)}</th>`).join('')}${b < 0 ? '' : '<th></th>'}</tr>` +
+    cut.map(r => `<tr>${r.map((v, j) => `<td class="${nums.includes(j) ? 'n' : ''}">${esc(nice(v))}</td>`).join('')}${b < 0 ? '' : `<td class="bar"><i style="width:${100 * r[b] / top}%"></i></td>`}</tr>`).join('') + '</table>' + more
+}
+
+function card(a, i) {
+  const q = `<h2>${esc(a.question)}</h2>`
+  if (a.kind === 'cannot') return `<article class="card">${q}<div class="say"><p class="no">Your data can't answer that.</p><p class="why">${esc(a.why)}${/[.!?]$/.test(a.why) || !a.why ? '' : '.'}</p></div></article>`
+  if (a.kind === 'failed') return `<article class="card">${q}<div class="say"><p class="no">I didn't manage that one.</p><p class="why">Try asking it in another way.</p></div></article>`
+  const n = a.behind, rows = open[i + 'rows'], sql = open[i + 'sql']
+  return `<article class="card">${a.kind === 'unsure' ? '<p class="warn">Not sure about this one. Check it before you use it.</p>' : ''}${q}<div class="say">${show(a, i)}</div>
+    <div class="proof"><ul>${a.reading.map(r => { const [k, ...v] = r.split(': '); return `<li>${plain(k)}: <b>${plain(v.join(': '))}</b></li>` }).join('')}${n ? `<li>from <b>${n.count.toLocaleString('en-GB')}</b> rows</li>` : ''}</ul>
+    ${n ? `<button class="b" data-open="${i}rows" aria-expanded="${!!rows}">Rows behind it</button>` : ''}<button class="b" data-open="${i}sql" aria-expanded="${!!sql}">The query</button></div>
+    ${rows ? `<div class="open"><table><tr>${n.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${n.rows.map(r => `<tr>${r.map(v => `<td>${v === null ? '–' : esc(typeof v === 'number' ? v : nice(v))}</td>`).join('')}</tr>`).join('')}</table>${n.count > n.rows.length ? `<p style="margin-top:12px">The first ${n.rows.length} of ${n.count.toLocaleString('en-GB')} rows</p>` : ''}</div>` : ''}
+    ${sql ? `<div class="open"><pre>${esc(a.sql)}</pre></div>` : ''}</article>`
+}
+
+function draw() {
+  if (!S) return
+  const s = S.shop
+  $('start').hidden = !!s; $('shop').hidden = !s
+  if (!s) return
+  $('name').textContent = s.name
+  $('go').disabled = !!busy || S.model.state !== 'ready'
+  $('go').textContent = S.model.state === 'loading' ? 'Starting' : 'Ask'
+  if (S.model.state === 'failed') tell('The model could not start: ' + S.model.problem)
+  $('ideas').innerHTML = (s.example ? EXAMPLES : OWN).filter(q => !s.answers.some(a => a.question === q)).map(q => `<button class="b" data-ask="${esc(q)}">${esc(q)}</button>`).join('')
+  $('data').hidden = !open.data; $('name').setAttribute('aria-expanded', !!open.data)
+  if (open.data && !$('data').contains(document.activeElement)) $('data').innerHTML = s.tables.map(t => `<h3>${esc(t.name.replaceAll('_', ' '))}, ${t.rows.toLocaleString('en-GB')} rows</h3><p>${t.columns.map(c => esc(c.replaceAll('_', ' '))).join(', ')}</p>`).join('') +
+    `<label>${s.days ? `Sales from ${day(s.days[0])} to ${day(s.days[1])}. ` : ''}Count “today” as <input type="date" id="today" value="${s.today}"></label>`
+  const n = s.answers.length
+  $('answers').innerHTML = (busy ? `<article class="card"><h2>${esc(busy)}</h2><div class="busy"><i></i></div></article>` : '') + s.answers.map((a, i) => card(a, n - i)).join('')
+}
+
+async function load() {
+  try { S = await api('state'); draw() } catch {}
+  if (!S || S.model.state === 'loading') setTimeout(load, 1000)
+}
+async function askIt(q) {
+  if (!q || busy) return
+  if (S.model.state !== 'ready') return tell('The model is still starting. A few seconds more.')
+  busy = q; $('q').value = ''; draw()
+  try { S.shop.answers.unshift(await api('ask', 'POST', {question: q})) } catch (e) { tell(e.message); $('q').value = q }
+  busy = ''; draw()
+}
+async function change(f) { try { tell('Reading the files'); S = await f(); open = {}; $('say').hidden = true; draw(); if (S.shop) $('q').focus() } catch (e) { tell(e.message) } }
+
+$('form').onsubmit = e => { e.preventDefault(); askIt($('q').value.trim()) }
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-do],[data-ask],[data-open]'); if (!el) return
+  const {do: act, ask, open: o} = el.dataset
+  if (ask) askIt(ask)
+  if (o) { open[o] = !open[o]; draw(); document.querySelector(`[data-open="${o}"]`)?.focus() }
+  if (act === 'example') change(() => api('example', 'POST'))
+  if (act === 'close') change(() => api('shop', 'DELETE'))
+  if (act === 'data') { open.data = !open.data; draw() }
+})
+document.addEventListener('change', async e => {
+  if (e.target.type === 'file') { const f = new FormData(); for (const x of e.target.files) f.append('files', x); e.target.value = ''; change(() => api('files', 'POST', f)) }
+  if (e.target.id === 'today' && e.target.value) { S = await api('today', 'PUT', {today: e.target.value}); tell('Today is now ' + day(e.target.value)) }
+})
+load()
+</script>
+</body>
+</html>

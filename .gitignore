@@ -1,0 +1,10 @@
+.venv/
+.venv-app/
+__pycache__/
+.pytest_cache/
+data/
+models/*
+*.safetensors
+!models/ask-your-shop-lora.safetensors
+dist/
+*.log

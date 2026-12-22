@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs a module of this project on the shared graphics card, waiting for its turn: sh gpu.sh evals.run ...
+exec python C:/Users/erjon/Projects/gpu.py ask-your-shop C:/Users/erjon/Projects/ask-your-shop/.venv/Scripts/python.exe -X utf8 -m "$@"
