@@ -64,3 +64,4 @@ Filled in below as they arrive.
 
 - Before training, dev (149 questions, first version): 38.9%. Typical mistakes: MySQL date functions, percent of the rest instead of percent of the whole, and refusing questions the data can answer.
 - After the first supervised run (424 steps, 45 minutes), dev (140 questions): 70.7%. Shown kinds 59 of 90, never-shown kinds 10 of 20, refusals 30 of 30.
+- After the top-up with till exports (94 steps, 7 minutes), dev: 85.0%. Shown kinds 79 of 90, never-shown kinds 10 of 20, refusals 30 of 30. **This is the "after supervised training" model.**
