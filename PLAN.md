@@ -56,6 +56,8 @@ Left out: a French bakery set, Olist and BikeStores, because their licences are 
 - **No paraphrases by another model.** The download of a larger Qwen was too slow on this network. Instead the last two wordings of every kind are kept for the tests, and reinforcement learning uses hurried typing (no capitals, slips).
 - **Qwen3-1.7B was chosen without a contest.** Qwen2.5-Coder-1.5B was meant to be tried next to it, but the shared network gave about 0.1 MB/s for a 3 GB file. Qwen3-1.7B was already on the laptop, fits in 16 bit with room to train, and its licence allows sharing the result.
 - **12 more training shops shaped like till exports,** added after the first supervised run. The practice shop showed the gap: 31 of its 90 shown-type questions still failed, and none of the 3,040 training queries came from a shop where a row is simply one thing sold, with no quantity and no order number. The final test sets were already fixed and were not changed or looked at.
+- **GRPO practises where there is something to learn.** Four tries at a sample of 480 questions show how often each kind goes right; questions that go right about half the time are drawn most. Trying all 3,457 questions was stopped at 54% after 46 minutes, because three other projects were waiting for the card.
+- **GRPO is planned at 240 steps,** 64 tries a step, in turns of 25 minutes with the card handed over in between. The checkpoint with the best dev score is kept.
 - **Libraries are kept offline** (`HF_HUB_OFFLINE`). Transformers tried to fetch optional code from the internet while training, which hung the first run and would have broken the promise that nothing leaves the laptop.
 
 ## Results

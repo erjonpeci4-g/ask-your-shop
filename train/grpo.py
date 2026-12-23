@@ -25,7 +25,7 @@ from train.casual import casual
 from train.common import dev_score, load_state, open_model, save_state
 from train.pack import pack, word_scores
 
-BASE, LR, TRIES, SHOPS, EACH, CLIP, UPDATES, USUAL = "models/qwen3-1.7b", 3e-5, 8, 4, 2, 0.2, 1, 60.0
+BASE, LR, TRIES, SHOPS, EACH, CLIP, UPDATES, USUAL, LONGEST = "models/qwen3-1.7b", 3e-5, 8, 4, 2, 0.2, 1, 60.0, 180
 PROBE = Path("data/questions/rl_probe.json")
 
 
@@ -33,26 +33,36 @@ def questions():
     return [x | {"question": casual(x["question"], x["id"])} for x in load("rl") + load("rl_exports")]
 
 
-def probe(adapter):
-    """Four tries at every training question. Where all are right or all wrong there is little to learn."""
+def probe(adapter, n=480):
+    """Four tries at a sample of the training questions, saved as it goes. The rest get the average of their kind."""
     model, _, asker = open_model(BASE, adapter)
     model.eval()
     items = questions()
-    t = time.time()
-    answers = asker.ask([prompt_of(x) for x in items], tries=4, temperature=1.0)
-    rate = {}
-    for x, a in zip(items, answers):
-        rate[x["id"]] = sum(judge(x, y).kind == "right" for y in a) / 4
-    PROBE.write_text(json.dumps(rate))
-    print(f"{len(items)} questions, {time.time() - t:.0f} s")
-    for g in ("shown", "result", "cannot"):
-        v = [rate[x["id"]] for x in items if x["group"] == g]
-        print(g, {k: sum(r == k for r in v) for k in (0, 0.25, 0.5, 0.75, 1)})
+    sort = lambda x: f"{x['family']} {'export' if '_x' in x['shop'] else 'tables'}"
+    by, chosen, r = {}, [], random.Random(1)
+    for x in r.sample(items, len(items)):
+        by.setdefault(sort(x), []).append(x)
+    while len(chosen) < n:  # the kinds take turns
+        chosen += [v.pop() for v in by.values() if v]
+    chosen = sorted(chosen, key=lambda x: x["db"])
+    done, t = {}, time.time()
+    for i in range(0, len(chosen), 48):
+        part = chosen[i:i + 48]
+        for x, a in zip(part, asker.ask([prompt_of(x) for x in part], tries=4, temperature=1.0, longest=LONGEST)):
+            done[x["id"]] = sum(judge(x, y).kind == "right" for y in a) / 4
+        kinds = {}
+        for x in chosen[:i + 48]:
+            kinds.setdefault(sort(x), []).append(done[x["id"]])
+        mean = {k: sum(v) / len(v) for k, v in kinds.items()}
+        PROBE.write_text(json.dumps({x["id"]: done.get(x["id"], mean.get(sort(x), 0.5)) for x in items}))
+        print(f"{len(done)} of {len(chosen)}, {time.time() - t:.0f} s", flush=True)
+    for k, v in sorted(mean.items()):
+        print(f"{k:28}{v:.2f}")
 
 
 def pick(items, rate, r):
     """Mostly questions the model gets right some of the time, two per shop so they share its tables."""
-    want = lambda x: 1.0 if 0 < rate[x["id"]] < 1 else 0.25 if rate[x["id"]] == 0 else 0.03
+    want = lambda x: 0.05 + 4 * rate[x["id"]] * (1 - rate[x["id"]]) + (0.2 if rate[x["id"]] < 0.5 else 0)
     by = {}
     for x in items:
         by.setdefault(x["db"], []).append(x)
@@ -93,7 +103,7 @@ def run(adapter, out, steps, minutes, pay):
         chosen = pick(items, rate, r)
         flat = [x for c in chosen for x in c]
         model.eval()
-        answers = asker.ask([prompt_of(x) for x in flat], tries=TRIES, temperature=1.0)
+        answers = asker.ask([prompt_of(x) for x in flat], tries=TRIES, temperature=1.0, longest=LONGEST)
         tried = {}
         for x, a in zip(flat, answers):
             tried[x["id"]] = [(y, judge(x, y)) for y in a]
@@ -136,11 +146,12 @@ def run(adapter, out, steps, minutes, pay):
                   f"norm {m[6]:.2f}  {spent / done:.1f} s a step  {torch.cuda.max_memory_allocated() / 2**30:.2f} GB", flush=True)
             recent = []
         stop = spent > minutes * 60
-        if (step + 1) % 40 == 0 or step + 1 == steps or stop:
+        if (step + 1) % 20 == 0 or step + 1 == steps or stop:
             log.flush()
             save_state(out, layers, opt, step + 1, rate)
-            (out / f"step{step + 1}.safetensors").write_bytes((out / "last.safetensors").read_bytes())
-            print("   dev {:.1%}  {}".format(*dev_score(model, asker, dev)), flush=True)
+            if (step + 1) % 40 == 0 or step + 1 == steps:
+                (out / f"step{step + 1}.safetensors").write_bytes((out / "last.safetensors").read_bytes())
+                print("   dev {:.1%}  {}".format(*dev_score(model, asker, dev)), flush=True)
         if stop:
             break
 
