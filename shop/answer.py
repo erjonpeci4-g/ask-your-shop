@@ -66,9 +66,7 @@ def vote(shop, answers):
 
 def ask(model, shop, question, tries=TRIES, sure=SURE):
     prompt = parts(shop.schema, shop.today, question)
-    answers = model.ask([prompt])[0]
-    if tries:
-        answers += model.ask([prompt], tries=tries, temperature=HEAT)[0]
+    answers = model.ask([prompt], tries=tries + 1, temperature=HEAT, sure_first=True)[0]
     (key, body, got), share = vote(shop, answers)
     out = dict(question=question, today=shop.today, agree=round(share, 2))
     if key == "cannot":

@@ -1,0 +1,6105 @@
+{
+ "note": "Real answers of the finished app on the example coffee shop (a public, made-up shop, CC0). The first six are the examples on the page. The rest are every hand-written test question about this shop, misses included; 'right' was judged by comparing results.",
+ "today": "2023-06-30",
+ "answers": [
+  {
+   "question": "Which products sold less than last month?",
+   "agree": 0.08,
+   "kind": "unsure",
+   "sql": "SELECT\n  product_detail,\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nWHERE\n  transaction_date >= DATE('2023-06-30', 'start of month', '-1 month')\nGROUP BY\n  product_detail\nHAVING\n  SUM(transaction_qty) < (\n    SELECT\n      SUM(transaction_qty)\n    FROM coffee_shop_sales\n    WHERE\n      transaction_date >= DATE('2023-06-30', 'start of month', '-1 month')\n      AND transaction_date < DATE('2023-06-30', 'start of month')\n  )",
+   "columns": [
+    "Product detail",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Almond Croissant",
+     896
+    ],
+    [
+     "Brazilian - Organic",
+     101
+    ],
+    [
+     "Brazilian Lg",
+     1950
+    ],
+    [
+     "Brazilian Rg",
+     1966
+    ],
+    [
+     "Brazilian Sm",
+     2001
+    ],
+    [
+     "Cappuccino",
+     1978
+    ],
+    [
+     "Cappuccino Lg",
+     1916
+    ],
+    [
+     "Carmel syrup",
+     1182
+    ],
+    [
+     "Chili Mayan",
+     65
+    ],
+    [
+     "Chocolate Chip Biscotti",
+     891
+    ],
+    [
+     "Chocolate Croissant",
+     1426
+    ],
+    [
+     "Chocolate syrup",
+     1209
+    ],
+    [
+     "Civet Cat",
+     131
+    ],
+    [
+     "Columbian Medium Roast",
+     73
+    ],
+    [
+     "Columbian Medium Roast Lg",
+     1993
+    ],
+    [
+     "Columbian Medium Roast Rg",
+     2102
+    ],
+    [
+     "Columbian Medium Roast Sm",
+     1925
+    ],
+    [
+     "Cranberry Scone",
+     930
+    ],
+    [
+     "Croissant",
+     901
+    ],
+    [
+     "Dark chocolate",
+     53
+    ],
+    [
+     "Dark chocolate Lg",
+     2133
+    ],
+    [
+     "Dark chocolate Rg",
+     1841
+    ],
+    [
+     "Earl Grey",
+     57
+    ],
+    [
+     "Earl Grey Lg",
+     1941
+    ],
+    [
+     "Earl Grey Rg",
+     2184
+    ],
+    [
+     "English Breakfast",
+     73
+    ],
+    [
+     "English Breakfast Lg",
+     2011
+    ],
+    [
+     "English Breakfast Rg",
+     1925
+    ],
+    [
+     "Espresso Roast",
+     78
+    ],
+    [
+     "Espresso shot",
+     1929
+    ],
+    [
+     "Ethiopia",
+     98
+    ],
+    [
+     "Ethiopia Lg",
+     1988
+    ],
+    [
+     "Ethiopia Rg",
+     2049
+    ],
+    [
+     "Ethiopia Sm",
+     2051
+    ],
+    [
+     "Ginger Biscotti",
+     841
+    ],
+    [
+     "Ginger Scone",
+     1167
+    ],
+    [
+     "Guatemalan Sustainably Grown",
+     54
+    ],
+    [
+     "Hazelnut Biscotti",
+     923
+    ],
+    [
+     "Hazelnut syrup",
+     1107
+    ],
+    [
+     "I Need My Bean! Diner mug",
+     109
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "transaction date: from 2023-05-01"
+   ],
+   "behind": {
+    "count": 68879,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      80411,
+      "2023-05-01",
+      "07:02:34",
+      2,
+      5,
+      "Lower Manhattan",
+      143,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Lg"
+     ],
+     [
+      80412,
+      "2023-05-01",
+      "07:03:30",
+      2,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      80413,
+      "2023-05-01",
+      "07:04:24",
+      1,
+      5,
+      "Lower Manhattan",
+      67,
+      3.0,
+      "Coffee",
+      "Barista Espresso",
+      "Espresso shot"
+     ],
+     [
+      80414,
+      "2023-05-01",
+      "07:07:09",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      80415,
+      "2023-05-01",
+      "07:07:19",
+      1,
+      5,
+      "Lower Manhattan",
+      19,
+      4.75,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Sustainably Grown Organic Lg"
+     ],
+     [
+      80416,
+      "2023-05-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      80417,
+      "2023-05-01",
+      "07:09:59",
+      2,
+      5,
+      "Lower Manhattan",
+      19,
+      4.75,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Sustainably Grown Organic Lg"
+     ],
+     [
+      80418,
+      "2023-05-01",
+      "07:12:10",
+      1,
+      5,
+      "Lower Manhattan",
+      27,
+      3.0,
+      "Tea",
+      "Brewed herbal tea",
+      "Peppermint Lg"
+     ]
+    ]
+   },
+   "seconds": 32.1
+  },
+  {
+   "question": "How much money did we make in May?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nWHERE\n  STRFTIME('%Y-%m', transaction_date) = '2023-05'",
+   "columns": [
+    "Total"
+   ],
+   "rows": [
+    [
+     156727.76
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "month: 2023-05"
+   ],
+   "behind": {
+    "count": 33527,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      80411,
+      "2023-05-01",
+      "07:02:34",
+      2,
+      5,
+      "Lower Manhattan",
+      143,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Lg"
+     ],
+     [
+      80412,
+      "2023-05-01",
+      "07:03:30",
+      2,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      80413,
+      "2023-05-01",
+      "07:04:24",
+      1,
+      5,
+      "Lower Manhattan",
+      67,
+      3.0,
+      "Coffee",
+      "Barista Espresso",
+      "Espresso shot"
+     ],
+     [
+      80414,
+      "2023-05-01",
+      "07:07:09",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      80415,
+      "2023-05-01",
+      "07:07:19",
+      1,
+      5,
+      "Lower Manhattan",
+      19,
+      4.75,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Sustainably Grown Organic Lg"
+     ],
+     [
+      80416,
+      "2023-05-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      80417,
+      "2023-05-01",
+      "07:09:59",
+      2,
+      5,
+      "Lower Manhattan",
+      19,
+      4.75,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Sustainably Grown Organic Lg"
+     ],
+     [
+      80418,
+      "2023-05-01",
+      "07:12:10",
+      1,
+      5,
+      "Lower Manhattan",
+      27,
+      3.0,
+      "Tea",
+      "Brewed herbal tea",
+      "Peppermint Lg"
+     ]
+    ]
+   },
+   "seconds": 11.0
+  },
+  {
+   "question": "Top 5 products by sales this month?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  product_detail,\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nWHERE\n  transaction_date >= DATE('2023-06-30', 'start of month')\nGROUP BY\n  product_detail\nORDER BY\n  2 DESC\nLIMIT 5",
+   "columns": [
+    "Product detail",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Sustainably Grown Organic Lg",
+     5030.25
+    ],
+    [
+     "Dark chocolate Lg",
+     4981.5
+    ],
+    [
+     "Latte Rg",
+     4619.75
+    ],
+    [
+     "Morning Sunrise Chai Lg",
+     4276.0
+    ],
+    [
+     "Cappuccino Lg",
+     4207.5
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "transaction date: from 2023-06-01"
+   ],
+   "behind": {
+    "count": 35352,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      114026,
+      "2023-06-01",
+      "07:01:20",
+      2,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      114027,
+      "2023-06-01",
+      "07:02:34",
+      2,
+      5,
+      "Lower Manhattan",
+      143,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Lg"
+     ],
+     [
+      114028,
+      "2023-06-01",
+      "07:03:30",
+      2,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      114029,
+      "2023-06-01",
+      "07:04:24",
+      1,
+      5,
+      "Lower Manhattan",
+      67,
+      3.0,
+      "Coffee",
+      "Barista Espresso",
+      "Espresso shot"
+     ],
+     [
+      114030,
+      "2023-06-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      114031,
+      "2023-06-01",
+      "07:06:29",
+      1,
+      5,
+      "Lower Manhattan",
+      49,
+      2.5,
+      "Tea",
+      "Brewed Green tea",
+      "Serenity Green Tea Rg"
+     ],
+     [
+      114032,
+      "2023-06-01",
+      "07:06:32",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      114033,
+      "2023-06-01",
+      "07:07:19",
+      1,
+      5,
+      "Lower Manhattan",
+      19,
+      4.75,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Sustainably Grown Organic Lg"
+     ]
+    ]
+   },
+   "seconds": 15.6
+  },
+  {
+   "question": "Show sales by month in 2023",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  STRFTIME('%Y-%m', transaction_date) AS month,\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nWHERE\n  STRFTIME('%Y', transaction_date) = '2023'\nGROUP BY\n  STRFTIME('%Y-%m', transaction_date)\nORDER BY\n  STRFTIME('%Y-%m', transaction_date)",
+   "columns": [
+    "Month",
+    "Total"
+   ],
+   "rows": [
+    [
+     "2023-01",
+     81677.74
+    ],
+    [
+     "2023-02",
+     76145.19
+    ],
+    [
+     "2023-03",
+     98834.68
+    ],
+    [
+     "2023-04",
+     118941.08
+    ],
+    [
+     "2023-05",
+     156727.76
+    ],
+    [
+     "2023-06",
+     166485.88
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "year: 2023"
+   ],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 19.8
+  },
+  {
+   "question": "What sells best in Astoria?",
+   "agree": 0.85,
+   "kind": "answer",
+   "sql": "SELECT\n  product_detail,\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nWHERE\n  store_location = 'Astoria'\nGROUP BY\n  product_detail\nORDER BY\n  2 DESC\nLIMIT 1",
+   "columns": [
+    "Product detail",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Dark chocolate Lg",
+     1755
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "store location: Astoria"
+   ],
+   "behind": {
+    "count": 50599,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      106,
+      "2023-01-01",
+      "11:01:48",
+      1,
+      3,
+      "Astoria",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      107,
+      "2023-01-01",
+      "11:01:58",
+      1,
+      3,
+      "Astoria",
+      30,
+      3.75,
+      "Coffee",
+      "Barista Espresso",
+      "Latte"
+     ],
+     [
+      108,
+      "2023-01-01",
+      "11:01:58",
+      1,
+      3,
+      "Astoria",
+      107,
+      3.5,
+      "Bakery",
+      "Pastry",
+      "Croissant"
+     ],
+     [
+      112,
+      "2023-01-01",
+      "11:08:11",
+      1,
+      3,
+      "Astoria",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      114,
+      "2023-01-01",
+      "11:09:01",
+      1,
+      3,
+      "Astoria",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      115,
+      "2023-01-01",
+      "11:10:21",
+      1,
+      3,
+      "Astoria",
+      15,
+      3.0,
+      "Tea",
+      "Brewed Green tea",
+      "Serenity Green Tea Lg"
+     ],
+     [
+      116,
+      "2023-01-01",
+      "11:10:21",
+      1,
+      3,
+      "Astoria",
+      16,
+      3.75,
+      "Bakery",
+      "Scone",
+      "Jumbo Savory Scone"
+     ],
+     [
+      117,
+      "2023-01-01",
+      "11:10:58",
+      1,
+      3,
+      "Astoria",
+      49,
+      2.5,
+      "Tea",
+      "Brewed Green tea",
+      "Serenity Green Tea Rg"
+     ]
+    ]
+   },
+   "seconds": 10.2
+  },
+  {
+   "question": "How much profit did we make in May?",
+   "agree": 1.0,
+   "kind": "cannot",
+   "why": "The data doesn't record what products cost to buy",
+   "seconds": 4.9
+  },
+  {
+   "question": "so how much money came in last month",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nWHERE\n  transaction_date >= DATE('2023-06-30', 'start of month', '-1 month')\n  AND transaction_date < DATE('2023-06-30', 'start of month')",
+   "columns": [
+    "Total"
+   ],
+   "rows": [
+    [
+     156727.76
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "transaction date: from 2023-05-01",
+    "transaction date: before 2023-06-01"
+   ],
+   "behind": {
+    "count": 33527,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      80411,
+      "2023-05-01",
+      "07:02:34",
+      2,
+      5,
+      "Lower Manhattan",
+      143,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Lg"
+     ],
+     [
+      80412,
+      "2023-05-01",
+      "07:03:30",
+      2,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      80413,
+      "2023-05-01",
+      "07:04:24",
+      1,
+      5,
+      "Lower Manhattan",
+      67,
+      3.0,
+      "Coffee",
+      "Barista Espresso",
+      "Espresso shot"
+     ],
+     [
+      80414,
+      "2023-05-01",
+      "07:07:09",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      80415,
+      "2023-05-01",
+      "07:07:19",
+      1,
+      5,
+      "Lower Manhattan",
+      19,
+      4.75,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Sustainably Grown Organic Lg"
+     ],
+     [
+      80416,
+      "2023-05-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      80417,
+      "2023-05-01",
+      "07:09:59",
+      2,
+      5,
+      "Lower Manhattan",
+      19,
+      4.75,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Sustainably Grown Organic Lg"
+     ],
+     [
+      80418,
+      "2023-05-01",
+      "07:12:10",
+      1,
+      5,
+      "Lower Manhattan",
+      27,
+      3.0,
+      "Tea",
+      "Brewed herbal tea",
+      "Peppermint Lg"
+     ]
+    ]
+   },
+   "seconds": 18.9,
+   "right": true,
+   "right_query": "SELECT SUM(transaction_qty * unit_price) FROM coffee_shop_sales WHERE transaction_date BETWEEN '2023-05-01' AND '2023-05-31'",
+   "before_training": {
+    "answer": "SELECT SUM(unit_price * transaction_qty) AS total_revenue\nFROM coffee_shop_sales\nWHERE transaction_date >= DATE_SUB('2023-06-30', INTERVAL 1 MONTH) AND transaction_date <= '2023-06-30'",
+    "right": false
+   }
+  },
+  {
+   "question": "Which products sold less than last month?",
+   "agree": 0.23,
+   "kind": "unsure",
+   "sql": "SELECT\n  product_detail,\n  SUM(\n    CASE\n      WHEN transaction_date >= DATE('2023-06-30', 'start of month')\n      THEN transaction_qty\n      ELSE 0\n    END\n  ) AS now,\n  SUM(\n    CASE\n      WHEN transaction_date >= DATE('2023-06-30', 'start of month', '-1 month')\n      AND transaction_date < DATE('2023-06-30', 'start of month')\n      THEN transaction_qty\n      ELSE 0\n    END\n  ) AS earlier\nFROM coffee_shop_sales\nGROUP BY\n  product_detail\nHAVING\n  now < earlier",
+   "columns": [
+    "Product detail",
+    "Now",
+    "Earlier"
+   ],
+   "rows": [
+    [
+     "Chili Mayan",
+     32,
+     33
+    ],
+    [
+     "Columbian Medium Roast",
+     30,
+     43
+    ],
+    [
+     "Guatemalan Sustainably Grown",
+     25,
+     29
+    ],
+    [
+     "Jamacian Coffee River",
+     30,
+     35
+    ],
+    [
+     "Jumbo Savory Scone",
+     457,
+     459
+    ],
+    [
+     "Lemon Grass Lg",
+     932,
+     944
+    ],
+    [
+     "Peppermint Rg",
+     1056,
+     1059
+    ],
+    [
+     "Serenity Green Tea Lg",
+     977,
+     989
+    ],
+    [
+     "Sustainably Grown Organic",
+     50,
+     51
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "transaction date: from 2023-06-01",
+    "transaction date: from 2023-05-01",
+    "transaction date: before 2023-06-01"
+   ],
+   "behind": {
+    "count": 68879,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      80411,
+      "2023-05-01",
+      "07:02:34",
+      2,
+      5,
+      "Lower Manhattan",
+      143,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Lg"
+     ],
+     [
+      80412,
+      "2023-05-01",
+      "07:03:30",
+      2,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      80413,
+      "2023-05-01",
+      "07:04:24",
+      1,
+      5,
+      "Lower Manhattan",
+      67,
+      3.0,
+      "Coffee",
+      "Barista Espresso",
+      "Espresso shot"
+     ],
+     [
+      80414,
+      "2023-05-01",
+      "07:07:09",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      80415,
+      "2023-05-01",
+      "07:07:19",
+      1,
+      5,
+      "Lower Manhattan",
+      19,
+      4.75,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Sustainably Grown Organic Lg"
+     ],
+     [
+      80416,
+      "2023-05-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      80417,
+      "2023-05-01",
+      "07:09:59",
+      2,
+      5,
+      "Lower Manhattan",
+      19,
+      4.75,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Sustainably Grown Organic Lg"
+     ],
+     [
+      80418,
+      "2023-05-01",
+      "07:12:10",
+      1,
+      5,
+      "Lower Manhattan",
+      27,
+      3.0,
+      "Tea",
+      "Brewed herbal tea",
+      "Peppermint Lg"
+     ]
+    ]
+   },
+   "seconds": 33.8,
+   "right": true,
+   "right_query": "SELECT product_detail FROM coffee_shop_sales GROUP BY 1 HAVING SUM(CASE WHEN transaction_date >= '2023-06-01' THEN transaction_qty ELSE 0 END) < SUM(CASE WHEN transaction_date BETWEEN '2023-05-01' AND '2023-05-31' THEN transaction_qty ELSE 0 END)",
+   "before_training": {
+    "answer": "SELECT product_detail\nFROM coffee_shop_sales\nWHERE transaction_date >= DATE_SUB(CURRENT_DATE, INTERVAL 1 MONTH)\nAND product_detail IN (\n    SELECT product_detail\n    FROM coffee_shop_sales\n    WHERE transaction_date < DATE_SUB(CURRENT_DATE, INTERVAL 1 MONTH)\n)\nAND transaction_qty < (\n    SELECT transaction_qty\n    FROM coffee_shop_sales\n    WHERE transaction_date >= DATE_SUB(CURRENT_DATE, INTERVAL 1 MONTH)\n    AND product_detail = (\n        SELECT product_detail\n        FROM coffee_shop_sales\n        WHERE transaction_date >= DATE_SUB(CURRENT_DATE, INTERVAL 1 MONTH)\n        AND product_detail IN (\n            SELECT product_detail\n            FROM coffee_shop_sales\n            WHERE transaction_date >= DATE_SUB(CURRENT_DATE, INTERVAL 1 MONTH)\n        )\n    )\n)",
+    "right": false
+   }
+  },
+  {
+   "question": "whats our busiest hour of the day?",
+   "agree": 0.15,
+   "kind": "unsure",
+   "sql": "SELECT\n  CASE STRFTIME('%H:%M', transaction_time)\n    WHEN '00:00:00'\n    THEN '12:00 AM'\n    WHEN '00:00:01'\n    THEN '12:00 AM'\n    ELSE STRFTIME('%l:%M %p', STRFTIME('%H:%M', transaction_time))\n  END AS time,\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nGROUP BY\n  STRFTIME('%H:%M', transaction_time)\nORDER BY\n  2 DESC\nLIMIT 1",
+   "columns": [
+    "Time",
+    "Total"
+   ],
+   "rows": [
+    [
+     "10:40 AM",
+     581
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 95.6,
+   "right": false,
+   "right_query": "SELECT CAST(substr(transaction_time, 1, 2) AS INTEGER), COUNT(*) FROM coffee_shop_sales GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
+   "before_training": {
+    "answer": "SELECT transaction_time, COUNT(*) AS num_transactions\nFROM coffee_shop_sales\nWHERE transaction_date = '2023-06-30'\nGROUP BY transaction_time\nORDER BY num_transactions DESC\nLIMIT 1;",
+    "right": false
+   }
+  },
+  {
+   "question": "How many cups of Earl Grey Rg went over the counter in March?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nWHERE\n  product_detail = 'Earl Grey Rg'\n  AND STRFTIME('%Y-%m', transaction_date) = '2023-03'",
+   "columns": [
+    "Total"
+   ],
+   "rows": [
+    [
+     685
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "product detail: Earl Grey Rg",
+    "month: 2023-03"
+   ],
+   "behind": {
+    "count": 451,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      33740,
+      "2023-03-01",
+      "07:20:59",
+      2,
+      5,
+      "Lower Manhattan",
+      71,
+      2.5,
+      "Tea",
+      "Brewed Black tea",
+      "Earl Grey Rg"
+     ],
+     [
+      33791,
+      "2023-03-01",
+      "08:56:33",
+      1,
+      5,
+      "Lower Manhattan",
+      71,
+      2.5,
+      "Tea",
+      "Brewed Black tea",
+      "Earl Grey Rg"
+     ],
+     [
+      33800,
+      "2023-03-01",
+      "09:08:52",
+      2,
+      8,
+      "Hell's Kitchen",
+      71,
+      2.5,
+      "Tea",
+      "Brewed Black tea",
+      "Earl Grey Rg"
+     ],
+     [
+      33812,
+      "2023-03-01",
+      "09:22:18",
+      2,
+      5,
+      "Lower Manhattan",
+      71,
+      2.5,
+      "Tea",
+      "Brewed Black tea",
+      "Earl Grey Rg"
+     ],
+     [
+      33832,
+      "2023-03-01",
+      "09:52:58",
+      1,
+      5,
+      "Lower Manhattan",
+      71,
+      2.5,
+      "Tea",
+      "Brewed Black tea",
+      "Earl Grey Rg"
+     ],
+     [
+      33935,
+      "2023-03-01",
+      "11:57:59",
+      1,
+      3,
+      "Astoria",
+      71,
+      2.5,
+      "Tea",
+      "Brewed Black tea",
+      "Earl Grey Rg"
+     ],
+     [
+      34091,
+      "2023-03-01",
+      "14:43:13",
+      2,
+      3,
+      "Astoria",
+      71,
+      2.5,
+      "Tea",
+      "Brewed Black tea",
+      "Earl Grey Rg"
+     ],
+     [
+      34102,
+      "2023-03-01",
+      "14:54:33",
+      1,
+      8,
+      "Hell's Kitchen",
+      71,
+      2.5,
+      "Tea",
+      "Brewed Black tea",
+      "Earl Grey Rg"
+     ]
+    ]
+   },
+   "seconds": 12.6,
+   "right": true,
+   "right_query": "SELECT SUM(transaction_qty) FROM coffee_shop_sales WHERE product_detail = 'Earl Grey Rg' AND transaction_date LIKE '2023-03%'",
+   "before_training": {
+    "answer": "SELECT SUM(transaction_qty) FROM coffee_shop_sales WHERE product_detail = 'Earl Grey Rg' AND transaction_date BETWEEN '2023-03-01' AND '2023-03-31';",
+    "right": true
+   }
+  },
+  {
+   "question": "Which of our three shops makes the most money?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  store_location,\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nGROUP BY\n  store_location\nORDER BY\n  2 DESC\nLIMIT 1",
+   "columns": [
+    "Store location",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Hell's Kitchen",
+     236511.17
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 9.3,
+   "right": true,
+   "right_query": "SELECT store_location, SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
+   "before_training": {
+    "answer": "SELECT store_location, SUM(transaction_qty * unit_price) AS total_revenue\nFROM coffee_shop_sales\nWHERE transaction_date BETWEEN '2023-01-01' AND '2023-06-30'\nGROUP BY store_location\nORDER BY total_revenue DESC\nLIMIT 1;",
+    "right": true
+   }
+  },
+  {
+   "question": "compare sales of the shops",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  store_location,\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nGROUP BY\n  store_location\nORDER BY\n  2 DESC",
+   "columns": [
+    "Store location",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Hell's Kitchen",
+     236511.17
+    ],
+    [
+     "Astoria",
+     232243.91
+    ],
+    [
+     "Lower Manhattan",
+     230057.25
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 8.0,
+   "right": true,
+   "right_query": "SELECT store_location, SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1",
+   "before_training": {
+    "answer": "SELECT store_id, store_location, SUM(transaction_qty) AS total_sales\nFROM coffee_shop_sales\nWHERE transaction_date BETWEEN '2023-01-01' AND '2023-06-30'\nGROUP BY store_id, store_location;",
+    "right": false
+   }
+  },
+  {
+   "question": "What did Astoria make in June?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nWHERE\n  store_location = 'Astoria' AND STRFTIME('%Y-%m', transaction_date) = '2023-06'",
+   "columns": [
+    "Total"
+   ],
+   "rows": [
+    [
+     55083.11
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "store location: Astoria",
+    "month: 2023-06"
+   ],
+   "behind": {
+    "count": 11985,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      114241,
+      "2023-06-01",
+      "11:01:48",
+      1,
+      3,
+      "Astoria",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      114242,
+      "2023-06-01",
+      "11:01:58",
+      1,
+      3,
+      "Astoria",
+      30,
+      3.75,
+      "Coffee",
+      "Barista Espresso",
+      "Latte"
+     ],
+     [
+      114243,
+      "2023-06-01",
+      "11:01:58",
+      1,
+      3,
+      "Astoria",
+      107,
+      3.5,
+      "Bakery",
+      "Pastry",
+      "Croissant"
+     ],
+     [
+      114244,
+      "2023-06-01",
+      "11:02:36",
+      2,
+      3,
+      "Astoria",
+      36,
+      4.0,
+      "Tea",
+      "Brewed Chai tea",
+      "Morning Sunrise Chai Lg"
+     ],
+     [
+      114248,
+      "2023-06-01",
+      "11:05:21",
+      2,
+      3,
+      "Astoria",
+      122,
+      2.2,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Sm"
+     ],
+     [
+      114252,
+      "2023-06-01",
+      "11:08:11",
+      1,
+      3,
+      "Astoria",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      114254,
+      "2023-06-01",
+      "11:09:01",
+      1,
+      3,
+      "Astoria",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      114255,
+      "2023-06-01",
+      "11:10:04",
+      1,
+      3,
+      "Astoria",
+      24,
+      3.75,
+      "Coffee",
+      "Barista Espresso",
+      "Cappuccino"
+     ]
+    ]
+   },
+   "seconds": 13.1,
+   "right": true,
+   "right_query": "SELECT SUM(transaction_qty * unit_price) FROM coffee_shop_sales WHERE store_location = 'Astoria' AND transaction_date >= '2023-06-01'",
+   "before_training": {
+    "answer": "SELECT product_detail FROM coffee_shop_sales WHERE store_location = 'Astoria' AND transaction_date = '2023-06-30';",
+    "right": false
+   }
+  },
+  {
+   "question": "What's the most expensive thing we sell?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  product_detail,\n  unit_price\nFROM coffee_shop_sales\nGROUP BY\n  product_detail\nORDER BY\n  unit_price DESC\nLIMIT 1",
+   "columns": [
+    "Product detail",
+    "Unit price"
+   ],
+   "rows": [
+    [
+     "Civet Cat",
+     45.0
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 8.1,
+   "right": true,
+   "right_query": "SELECT product_detail, unit_price FROM coffee_shop_sales ORDER BY unit_price DESC LIMIT 1",
+   "before_training": {
+    "answer": "SELECT product_type, MAX(unit_price) AS max_unit_price\nFROM coffee_shop_sales\nWHERE product_type IS NOT NULL\nGROUP BY product_type;",
+    "right": false
+   }
+  },
+  {
+   "question": "How many different things are on our menu?",
+   "agree": 0.77,
+   "kind": "answer",
+   "sql": "SELECT\n  COUNT(DISTINCT product_detail)\nFROM coffee_shop_sales",
+   "columns": [
+    "Number"
+   ],
+   "rows": [
+    [
+     80
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 5.2,
+   "right": true,
+   "right_query": "SELECT COUNT(DISTINCT product_detail) FROM coffee_shop_sales",
+   "before_training": {
+    "answer": "CANNOT_ANSWER: The tables do not contain a column that indicates the menu items.",
+    "right": false
+   }
+  },
+  {
+   "question": "is bakery doing better or worse than last month, by how much money",
+   "agree": 0.62,
+   "kind": "unsure",
+   "sql": "SELECT\n  CASE\n    WHEN SUM(\n      CASE WHEN product_category = 'Bakery' THEN transaction_qty * unit_price ELSE 0 END\n    ) > SUM(\n      CASE WHEN product_category <> 'Bakery' THEN transaction_qty * unit_price ELSE 0 END\n    )\n    THEN 'better'\n    ELSE 'worse'\n  END,\n  SUM(\n    CASE WHEN product_category = 'Bakery' THEN transaction_qty * unit_price ELSE 0 END\n  ) - SUM(\n    CASE WHEN product_category <> 'Bakery' THEN transaction_qty * unit_price ELSE 0 END\n  )\nFROM coffee_shop_sales",
+   "columns": [
+    "Total",
+    "Total"
+   ],
+   "rows": [
+    [
+     "worse",
+     -534181.0499999999
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "product category: Bakery",
+    "product category: not Bakery"
+   ],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 42.4,
+   "right": false,
+   "right_query": "SELECT SUM(CASE WHEN transaction_date >= '2023-06-01' THEN transaction_qty * unit_price ELSE 0 END) - SUM(CASE WHEN transaction_date BETWEEN '2023-05-01' AND '2023-05-31' THEN transaction_qty * unit_price ELSE 0 END) FROM coffee_shop_sales WHERE product_category = 'Bakery'",
+   "before_training": {
+    "answer": "SELECT \n  SUM(CASE WHEN product_category = 'Bakery' THEN (unit_price * transaction_qty) ELSE 0 END) AS bakery_revenue,\n  SUM(CASE WHEN product_category = 'Bakery' THEN transaction_qty ELSE 0 END) AS bakery_units,\n  SUM(CASE WHEN product_category != 'Bakery' THEN (unit_price * transaction_qty) ELSE 0 END) AS non_bakery_revenue,\n  SUM(CASE WHEN product_category != 'Bakery' THEN transaction_qty ELSE 0 END) AS non_bakery_units\nFROM coffee_shop_sales\nWHERE transaction_date BETWEEN DATE_SUB('2023-06-30', INTERVAL 1 MONTH) AND '2023-06-30'",
+    "right": false
+   }
+  },
+  {
+   "question": "Best month so far this year for revenue?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  STRFTIME('%Y-%m', transaction_date) AS month,\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nWHERE\n  transaction_date >= DATE('2023-06-30', 'start of year')\nGROUP BY\n  STRFTIME('%Y-%m', transaction_date)\nORDER BY\n  2 DESC\nLIMIT 1",
+   "columns": [
+    "Month",
+    "Total"
+   ],
+   "rows": [
+    [
+     "2023-06",
+     166485.88
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "transaction date: from 2023-01-01"
+   ],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 21.9,
+   "right": true,
+   "right_query": "SELECT strftime('%Y-%m', transaction_date), SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
+   "before_training": {
+    "answer": "SELECT \n  store_location, \n  DATE_TRUNC('month', transaction_date) AS month, \n  SUM(transaction_qty * unit_price) AS revenue\nFROM coffee_shop_sales\nWHERE transaction_date <= '2023-06-30'\nGROUP BY store_location, DATE_TRUNC('month', transaction_date)\nORDER BY revenue DESC\nLIMIT 1;",
+    "right": false
+   }
+  },
+  {
+   "question": "Which 3 pastries or other bakery items sell best?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  product_detail,\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nWHERE\n  product_category = 'Bakery'\nGROUP BY\n  product_detail\nORDER BY\n  2 DESC\nLIMIT 3",
+   "columns": [
+    "Product detail",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Chocolate Croissant",
+     3096
+    ],
+    [
+     "Ginger Scone",
+     2540
+    ],
+    [
+     "Cranberry Scone",
+     2092
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "product category: Bakery"
+   ],
+   "behind": {
+    "count": 22796,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      17,
+      "2023-01-01",
+      "07:59:58",
+      1,
+      5,
+      "Lower Manhattan",
+      16,
+      3.75,
+      "Bakery",
+      "Scone",
+      "Jumbo Savory Scone"
+     ],
+     [
+      23,
+      "2023-01-01",
+      "08:24:26",
+      1,
+      5,
+      "Lower Manhattan",
+      22,
+      3.25,
+      "Bakery",
+      "Biscotti",
+      "Hazelnut Biscotti"
+     ],
+     [
+      27,
+      "2023-01-01",
+      "08:33:08",
+      1,
+      5,
+      "Lower Manhattan",
+      26,
+      3.5,
+      "Bakery",
+      "Biscotti",
+      "Chocolate Chip Biscotti"
+     ],
+     [
+      29,
+      "2023-01-01",
+      "08:35:03",
+      1,
+      5,
+      "Lower Manhattan",
+      28,
+      3.75,
+      "Bakery",
+      "Pastry",
+      "Chocolate Croissant"
+     ],
+     [
+      43,
+      "2023-01-01",
+      "09:10:30",
+      1,
+      5,
+      "Lower Manhattan",
+      42,
+      4.5,
+      "Bakery",
+      "Scone",
+      "Scottish Cream Scone"
+     ],
+     [
+      45,
+      "2023-01-01",
+      "09:11:06",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      60,
+      "2023-01-01",
+      "09:29:56",
+      1,
+      8,
+      "Hell's Kitchen",
+      59,
+      3.5,
+      "Bakery",
+      "Biscotti",
+      "Ginger Biscotti"
+     ]
+    ]
+   },
+   "seconds": 10.8,
+   "right": true,
+   "right_query": "SELECT product_detail, SUM(transaction_qty) FROM coffee_shop_sales WHERE product_category = 'Bakery' GROUP BY 1 ORDER BY 2 DESC LIMIT 3",
+   "before_training": {
+    "answer": "SELECT product_detail, SUM(transaction_qty) AS total_sold\nFROM coffee_shop_sales\nWHERE product_category = 'Bakery'\nGROUP BY product_detail\nORDER BY total_sold DESC\nLIMIT 3;",
+    "right": true
+   }
+  },
+  {
+   "question": "How much tea do we sell compared to coffee, in units?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  SUM(CASE WHEN product_category = 'Tea' THEN transaction_qty ELSE 0 END),\n  SUM(CASE WHEN product_category = 'Coffee' THEN transaction_qty ELSE 0 END)\nFROM coffee_shop_sales",
+   "columns": [
+    "Total",
+    "Total"
+   ],
+   "rows": [
+    [
+     69737,
+     89250
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "product category: Tea",
+    "product category: Coffee"
+   ],
+   "behind": {
+    "count": 103865,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ],
+     [
+      9,
+      "2023-01-01",
+      "07:39:13",
+      1,
+      5,
+      "Lower Manhattan",
+      8,
+      4.25,
+      "Coffee",
+      "Barista Espresso",
+      "Latte Rg"
+     ],
+     [
+      11,
+      "2023-01-01",
+      "07:43:05",
+      1,
+      5,
+      "Lower Manhattan",
+      10,
+      2.55,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Rg"
+     ]
+    ]
+   },
+   "seconds": 13.6,
+   "right": false,
+   "right_query": "SELECT product_category, SUM(transaction_qty) FROM coffee_shop_sales WHERE product_category IN ('Tea', 'Coffee') GROUP BY 1",
+   "before_training": {
+    "answer": "SELECT \n  SUM(CASE WHEN product_category = 'Tea' THEN 1 ELSE 0 END) AS tea_units,\n  SUM(CASE WHEN product_category = 'Coffee' THEN 1 ELSE 0 END) AS coffee_units\nFROM coffee_shop_sales\nWHERE transaction_date >= '2023-06-01' AND transaction_date <= '2023-06-30'",
+    "right": false
+   }
+  },
+  {
+   "question": "What part of our money comes from coffee, in percent?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  SUM(\n    CASE WHEN product_category = 'Coffee' THEN transaction_qty * unit_price ELSE 0 END\n  ) * 100.0 / SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales",
+   "columns": [
+    "Percent"
+   ],
+   "rows": [
+    [
+     38.63017843431584
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "product category: Coffee"
+   ],
+   "behind": {
+    "count": 58416,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ],
+     [
+      9,
+      "2023-01-01",
+      "07:39:13",
+      1,
+      5,
+      "Lower Manhattan",
+      8,
+      4.25,
+      "Coffee",
+      "Barista Espresso",
+      "Latte Rg"
+     ],
+     [
+      12,
+      "2023-01-01",
+      "07:44:35",
+      2,
+      5,
+      "Lower Manhattan",
+      11,
+      3.5,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Lg"
+     ],
+     [
+      15,
+      "2023-01-01",
+      "07:52:36",
+      2,
+      5,
+      "Lower Manhattan",
+      14,
+      3.0,
+      "Coffee",
+      "Barista Espresso",
+      "Ouro Brasileiro shot"
+     ],
+     [
+      21,
+      "2023-01-01",
+      "08:17:27",
+      2,
+      8,
+      "Hell's Kitchen",
+      11,
+      3.5,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Lg"
+     ]
+    ]
+   },
+   "seconds": 13.0,
+   "right": true,
+   "right_query": "SELECT 100.0 * SUM(CASE WHEN product_category = 'Coffee' THEN transaction_qty * unit_price ELSE 0 END) / SUM(transaction_qty * unit_price) FROM coffee_shop_sales",
+   "before_training": {
+    "answer": "SELECT \n  (SUM(CASE WHEN product_category = 'Coffee' THEN (transaction_qty * unit_price) ELSE 0 END) * 100.0) / \n  (SUM(CASE WHEN product_category = 'Coffee' THEN (transaction_qty * unit_price) ELSE 0 END) + \n   SUM(CASE WHEN product_category != 'Coffee' THEN (transaction_qty * unit_price) ELSE 0 END)) \nFROM coffee_shop_sales\nWHERE transaction_date >= '2023-01-01' AND transaction_date <= '2023-06-30';",
+    "right": true
+   }
+  },
+  {
+   "question": "how much do we take on an average day",
+   "agree": 0.62,
+   "kind": "unsure",
+   "sql": "SELECT\n  SUM(transaction_qty * unit_price) * 1.0 / COUNT(DISTINCT transaction_id)\nFROM coffee_shop_sales",
+   "columns": [
+    "Average"
+   ],
+   "rows": [
+    [
+     4.686367190643526
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 8.4,
+   "right": false,
+   "right_query": "SELECT SUM(transaction_qty * unit_price) / COUNT(DISTINCT transaction_date) FROM coffee_shop_sales",
+   "before_training": {
+    "answer": "SELECT AVG(unit_price * transaction_qty) AS average_daily_revenue\nFROM coffee_shop_sales\nWHERE transaction_date BETWEEN '2023-01-01' AND '2023-06-30'",
+    "right": false
+   }
+  },
+  {
+   "question": "What was our worst day ever in terms of money?",
+   "agree": 0.92,
+   "kind": "answer",
+   "sql": "SELECT\n  DATE(transaction_date),\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nGROUP BY\n  DATE(transaction_date)\nORDER BY\n  2 ASC\nLIMIT 1",
+   "columns": [
+    "Date",
+    "Total"
+   ],
+   "rows": [
+    [
+     "2023-01-28",
+     2037.1
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 10.6,
+   "right": true,
+   "right_query": "SELECT transaction_date, SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1 ORDER BY 2 LIMIT 1",
+   "before_training": {
+    "answer": "SELECT MIN(transaction_amount) FROM coffee_shop_sales\nWHERE transaction_date <= '2023-06-30' AND transaction_date >= '2023-01-01'",
+    "right": false
+   }
+  },
+  {
+   "question": "How many sales were made before 8 in the morning?",
+   "agree": 0.77,
+   "kind": "answer",
+   "sql": "SELECT\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nWHERE\n  transaction_date < DATE('2023-06-30', 'weekday 0', '-8 hours')",
+   "columns": [
+    "Total"
+   ],
+   "rows": [
+    [
+     698812.33
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "transaction date: before 2023-07-01"
+   ],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 12.7,
+   "right": false,
+   "right_query": "SELECT COUNT(DISTINCT transaction_id) FROM coffee_shop_sales WHERE transaction_time < '08:00:00'",
+   "before_training": {
+    "answer": "SELECT COUNT(*) FROM coffee_shop_sales WHERE transaction_time < '08:00:00' AND transaction_date < '2023-06-30';",
+    "right": false
+   }
+  },
+  {
+   "question": "Do we sell more on weekends or on weekdays? Give me revenue for both.",
+   "agree": 0.08,
+   "kind": "unsure",
+   "sql": "SELECT\n  CASE STRFTIME('%w', DATE(transaction_date))\n    WHEN '0' OR '6'\n    THEN 'Saturday'\n    WHEN '1'\n    THEN 'Sunday'\n    ELSE 'Weekday'\n  END AS weekday,\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nGROUP BY\n  STRFTIME('%w', DATE(transaction_date))\nHAVING\n  weekday = 'Saturday' OR weekday = 'Sunday'",
+   "columns": [
+    "Weekday",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Sunday",
+     101677.28
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 30.8,
+   "right": false,
+   "right_query": "SELECT CASE WHEN strftime('%w', transaction_date) IN ('0', '6') THEN 'weekend' ELSE 'weekday' END, SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1",
+   "before_training": {
+    "answer": "SELECT \n  store_location, \n  SUM(CASE WHEN DAYOFWEEK(transaction_date) < 6 THEN revenue ELSE 0 END) AS weekend_revenue,\n  SUM(CASE WHEN DAYOFWEEK(transaction_date) >= 6 THEN revenue ELSE 0 END) AS weekday_revenue\nFROM \n  coffee_shop_sales\nWHERE \n  transaction_date <= '2023-06-30'\nGROUP BY \n  store_location;",
+    "right": false
+   }
+  },
+  {
+   "question": "Show me takings for each day of the last week, the last 7 days I mean",
+   "agree": 0.92,
+   "kind": "answer",
+   "sql": "SELECT\n  DATE(transaction_date),\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nWHERE\n  transaction_date >= DATE('2023-06-30', '-7 days')\nGROUP BY\n  DATE(transaction_date)\nORDER BY\n  2 DESC",
+   "columns": [
+    "Date",
+    "Total"
+   ],
+   "rows": [
+    [
+     "2023-06-27",
+     5975.65
+    ],
+    [
+     "2023-06-24",
+     5906.1
+    ],
+    [
+     "2023-06-26",
+     5875.9
+    ],
+    [
+     "2023-06-23",
+     5781.86
+    ],
+    [
+     "2023-06-25",
+     5754.85
+    ],
+    [
+     "2023-06-30",
+     5481.32
+    ],
+    [
+     "2023-06-28",
+     4728.9
+    ],
+    [
+     "2023-06-29",
+     4450.75
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "transaction date: from 2023-06-23"
+   ],
+   "behind": {
+    "count": 9201,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      140252,
+      "2023-06-23",
+      "06:03:34",
+      1,
+      5,
+      "Lower Manhattan",
+      15,
+      3.0,
+      "Tea",
+      "Brewed Green tea",
+      "Serenity Green Tea Lg"
+     ],
+     [
+      140253,
+      "2023-06-23",
+      "06:06:26",
+      1,
+      5,
+      "Lower Manhattan",
+      11,
+      3.5,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Lg"
+     ],
+     [
+      140254,
+      "2023-06-23",
+      "06:06:30",
+      2,
+      5,
+      "Lower Manhattan",
+      57,
+      2.45,
+      "Coffee",
+      "Premium brewed coffee",
+      "Jamaican Coffee River Sm"
+     ],
+     [
+      140255,
+      "2023-06-23",
+      "06:14:00",
+      1,
+      5,
+      "Lower Manhattan",
+      31,
+      3.0,
+      "Coffee",
+      "Organic brewed coffee",
+      "Brazilian Rg"
+     ],
+     [
+      140256,
+      "2023-06-23",
+      "06:14:01",
+      2,
+      5,
+      "Lower Manhattan",
+      33,
+      2.5,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Rg"
+     ],
+     [
+      140257,
+      "2023-06-23",
+      "06:14:03",
+      2,
+      5,
+      "Lower Manhattan",
+      41,
+      3.75,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Sustainably Grown Organic Rg"
+     ],
+     [
+      140258,
+      "2023-06-23",
+      "06:16:10",
+      1,
+      5,
+      "Lower Manhattan",
+      67,
+      3.0,
+      "Coffee",
+      "Barista Espresso",
+      "Espresso shot"
+     ],
+     [
+      140259,
+      "2023-06-23",
+      "06:16:10",
+      2,
+      5,
+      "Lower Manhattan",
+      3318,
+      0.8,
+      "Flavours",
+      "Sugar free syrup",
+      "Sugar Free Vanilla syrup"
+     ]
+    ]
+   },
+   "seconds": 16.0,
+   "right": false,
+   "right_query": "SELECT transaction_date, SUM(transaction_qty * unit_price) FROM coffee_shop_sales WHERE transaction_date > date('2023-06-30', '-7 days') GROUP BY 1",
+   "before_training": {
+    "answer": "SELECT \n  transaction_date, \n  SUM(CASE WHEN product_type = 'Brewed Chai tea' THEN transaction_qty * unit_price ELSE 0 END) AS takings_chai,\n  SUM(CASE WHEN product_type = 'Gourmet brewed coffee' THEN transaction_qty * unit_price ELSE 0 END) AS takings_coffee,\n  SUM(CASE WHEN product_type = 'Barista Espresso' THEN transaction_qty * unit_price ELSE 0 END) AS takings_espresso\nFROM \n  coffee_shop_sales\nWHERE \n  transaction_date BETWEEN DATE_SUB('2023-06-30', INTERVAL 6 DAY) AND '2023-06-30'\nGROUP BY \n  transaction_date\nORDER BY \n  transaction_date;",
+    "right": false
+   }
+  },
+  {
+   "question": "Which category earns the least?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  product_category,\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nGROUP BY\n  product_category\nORDER BY\n  2 ASC\nLIMIT 1",
+   "columns": [
+    "Product category",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Packaged Chocolate",
+     4407.64
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 8.9,
+   "right": true,
+   "right_query": "SELECT product_category, SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1 ORDER BY 2 LIMIT 1",
+   "before_training": {
+    "answer": "SELECT product_category, SUM(transaction_qty) AS total_units\nFROM coffee_shop_sales\nWHERE transaction_date BETWEEN '2023-01-01' AND '2023-06-30'\nGROUP BY product_category\nORDER BY total_units ASC\nLIMIT 1;",
+    "right": true
+   }
+  },
+  {
+   "question": "average amount of a sale at Hell's Kitchen?",
+   "agree": 0.62,
+   "kind": "unsure",
+   "sql": "SELECT\n  SUM(transaction_qty * unit_price) * 1.0 / COUNT(DISTINCT transaction_id)\nFROM coffee_shop_sales\nWHERE\n  store_location = 'Hell''s Kitchen'",
+   "columns": [
+    "Average"
+   ],
+   "rows": [
+    [
+     4.661696462008476
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "store location: Hell's Kitchen"
+   ],
+   "behind": {
+    "count": 50735,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      18,
+      "2023-01-01",
+      "08:00:18",
+      1,
+      8,
+      "Hell's Kitchen",
+      17,
+      2.5,
+      "Tea",
+      "Brewed herbal tea",
+      "Lemon Grass Rg"
+     ],
+     [
+      19,
+      "2023-01-01",
+      "08:00:39",
+      2,
+      8,
+      "Hell's Kitchen",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      20,
+      "2023-01-01",
+      "08:11:45",
+      1,
+      8,
+      "Hell's Kitchen",
+      19,
+      4.75,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Sustainably Grown Organic Lg"
+     ],
+     [
+      21,
+      "2023-01-01",
+      "08:17:27",
+      2,
+      8,
+      "Hell's Kitchen",
+      11,
+      3.5,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Lg"
+     ],
+     [
+      24,
+      "2023-01-01",
+      "08:29:38",
+      1,
+      8,
+      "Hell's Kitchen",
+      10,
+      2.55,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Rg"
+     ],
+     [
+      25,
+      "2023-01-01",
+      "08:31:23",
+      1,
+      8,
+      "Hell's Kitchen",
+      24,
+      3.75,
+      "Coffee",
+      "Barista Espresso",
+      "Cappuccino"
+     ],
+     [
+      30,
+      "2023-01-01",
+      "08:41:57",
+      2,
+      8,
+      "Hell's Kitchen",
+      24,
+      3.75,
+      "Coffee",
+      "Barista Espresso",
+      "Cappuccino"
+     ],
+     [
+      31,
+      "2023-01-01",
+      "08:52:03",
+      1,
+      8,
+      "Hell's Kitchen",
+      30,
+      3.75,
+      "Coffee",
+      "Barista Espresso",
+      "Latte"
+     ]
+    ]
+   },
+   "seconds": 11.8,
+   "right": true,
+   "right_query": "SELECT SUM(transaction_qty * unit_price) / COUNT(DISTINCT transaction_id) FROM coffee_shop_sales WHERE store_location = 'Hell''s Kitchen'",
+   "before_training": {
+    "answer": "SELECT AVG(unit_price * transaction_qty) AS average_sale\nFROM coffee_shop_sales\nWHERE store_location = 'Hell''s Kitchen';",
+    "right": true
+   }
+  },
+  {
+   "question": "How many Chocolate Croissants did we sell yesterday?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  SUM(CASE WHEN product_detail = 'Chocolate Croissant' THEN transaction_qty ELSE 0 END)\nFROM coffee_shop_sales\nWHERE\n  transaction_date = DATE('2023-06-30', '-1 day')",
+   "columns": [
+    "Total"
+   ],
+   "rows": [
+    [
+     7
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "transaction date: on 2023-06-29",
+    "product detail: Chocolate Croissant"
+   ],
+   "behind": {
+    "count": 1009,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      147349,
+      "2023-06-29",
+      "07:00:00",
+      2,
+      3,
+      "Astoria",
+      49,
+      2.5,
+      "Tea",
+      "Brewed Green tea",
+      "Serenity Green Tea Rg"
+     ],
+     [
+      147350,
+      "2023-06-29",
+      "07:01:50",
+      1,
+      3,
+      "Astoria",
+      30,
+      3.75,
+      "Coffee",
+      "Barista Espresso",
+      "Latte"
+     ],
+     [
+      147351,
+      "2023-06-29",
+      "07:01:51",
+      1,
+      3,
+      "Astoria",
+      45,
+      2.5,
+      "Tea",
+      "Brewed herbal tea",
+      "Peppermint Rg"
+     ],
+     [
+      147352,
+      "2023-06-29",
+      "07:02:10",
+      1,
+      3,
+      "Astoria",
+      45,
+      2.5,
+      "Tea",
+      "Brewed herbal tea",
+      "Peppermint Rg"
+     ],
+     [
+      147353,
+      "2023-06-29",
+      "07:06:40",
+      2,
+      3,
+      "Astoria",
+      40,
+      3.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Lg"
+     ],
+     [
+      147354,
+      "2023-06-29",
+      "07:07:19",
+      1,
+      3,
+      "Astoria",
+      53,
+      2.2,
+      "Coffee",
+      "Organic brewed coffee",
+      "Brazilian Sm"
+     ],
+     [
+      147355,
+      "2023-06-29",
+      "07:08:33",
+      1,
+      3,
+      "Astoria",
+      61,
+      4.25,
+      "Coffee",
+      "Barista Espresso",
+      "Cappuccino Lg"
+     ],
+     [
+      147356,
+      "2023-06-29",
+      "07:09:55",
+      1,
+      3,
+      "Astoria",
+      24,
+      3.75,
+      "Coffee",
+      "Barista Espresso",
+      "Cappuccino"
+     ]
+    ]
+   },
+   "seconds": 15.0,
+   "right": true,
+   "right_query": "SELECT SUM(transaction_qty) FROM coffee_shop_sales WHERE product_detail = 'Chocolate Croissant' AND transaction_date = '2023-06-29'",
+   "before_training": {
+    "answer": "SELECT SUM(transaction_qty) FROM coffee_shop_sales WHERE transaction_date = DATE_SUB('2023-06-30', INTERVAL 1 DAY) AND product_detail = 'Chocolate Croissant';",
+    "right": false
+   }
+  },
+  {
+   "question": "Which products did we sell in every one of our shops fewer than 500 times in total?",
+   "agree": 0.92,
+   "kind": "answer",
+   "sql": "SELECT\n  product_detail,\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nGROUP BY\n  product_detail\nHAVING\n  NOT product_detail IN (\n    SELECT\n      product_detail\n    FROM coffee_shop_sales\n    GROUP BY\n      product_detail\n    HAVING\n      SUM(transaction_qty) >= 500\n  )",
+   "columns": [
+    "Product detail",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Brazilian - Organic",
+     214
+    ],
+    [
+     "Chili Mayan",
+     148
+    ],
+    [
+     "Civet Cat",
+     260
+    ],
+    [
+     "Columbian Medium Roast",
+     148
+    ],
+    [
+     "Dark chocolate",
+     118
+    ],
+    [
+     "Earl Grey",
+     142
+    ],
+    [
+     "English Breakfast",
+     161
+    ],
+    [
+     "Espresso Roast",
+     169
+    ],
+    [
+     "Ethiopia",
+     218
+    ],
+    [
+     "Guatemalan Sustainably Grown",
+     134
+    ],
+    [
+     "I Need My Bean! Diner mug",
+     240
+    ],
+    [
+     "I Need My Bean! Latte cup",
+     315
+    ],
+    [
+     "I Need My Bean! T-shirt",
+     221
+    ],
+    [
+     "Jamacian Coffee River",
+     146
+    ],
+    [
+     "Lemon Grass",
+     152
+    ],
+    [
+     "Morning Sunrise Chai",
+     168
+    ],
+    [
+     "Organic Decaf Blend",
+     206
+    ],
+    [
+     "Our Old Time Diner Blend",
+     183
+    ],
+    [
+     "Peppermint",
+     153
+    ],
+    [
+     "Primo Espresso Roast",
+     150
+    ],
+    [
+     "Serenity Green Tea",
+     159
+    ],
+    [
+     "Spicy Eye Opener Chai",
+     122
+    ],
+    [
+     "Sustainably Grown Organic",
+     221
+    ],
+    [
+     "Traditional Blend Chai",
+     153
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 16.8,
+   "right": true,
+   "right_query": "SELECT product_detail, SUM(transaction_qty) FROM coffee_shop_sales GROUP BY 1 HAVING SUM(transaction_qty) < 500 AND COUNT(DISTINCT store_id) = 3",
+   "before_training": {
+    "answer": "SELECT product_detail\nFROM coffee_shop_sales\nGROUP BY product_detail\nHAVING SUM(transaction_qty) < 500\nORDER BY SUM(transaction_qty);",
+    "right": true
+   }
+  },
+  {
+   "question": "What sells best in Lower Manhattan?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  product_detail,\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nWHERE\n  store_location = 'Lower Manhattan'\nGROUP BY\n  product_detail\nORDER BY\n  2 DESC\nLIMIT 1",
+   "columns": [
+    "Product detail",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Peppermint Lg",
+     1582
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "store location: Lower Manhattan"
+   ],
+   "behind": {
+    "count": 47782,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 10.2,
+   "right": true,
+   "right_query": "SELECT product_detail, SUM(transaction_qty) FROM coffee_shop_sales WHERE store_location = 'Lower Manhattan' GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
+   "before_training": {
+    "answer": "SELECT product_type, SUM(transaction_qty) AS total_sold\nFROM coffee_shop_sales\nWHERE store_location = 'Lower Manhattan'\nGROUP BY product_type\nORDER BY total_sold DESC\nLIMIT 1;",
+    "right": false
+   }
+  },
+  {
+   "question": "How did sales grow from January to June, month by month?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  STRFTIME('%Y-%m', transaction_date) AS month,\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nGROUP BY\n  STRFTIME('%Y-%m', transaction_date)\nORDER BY\n  STRFTIME('%Y-%m', transaction_date)",
+   "columns": [
+    "Month",
+    "Total"
+   ],
+   "rows": [
+    [
+     "2023-01",
+     81677.74
+    ],
+    [
+     "2023-02",
+     76145.19
+    ],
+    [
+     "2023-03",
+     98834.68
+    ],
+    [
+     "2023-04",
+     118941.08
+    ],
+    [
+     "2023-05",
+     156727.76
+    ],
+    [
+     "2023-06",
+     166485.88
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 14.6,
+   "right": true,
+   "right_query": "SELECT strftime('%Y-%m', transaction_date), SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1",
+   "before_training": {
+    "answer": "SELECT \n  DATE_TRUNC('month', transaction_date) AS month,\n  SUM(CASE WHEN product_category = 'Coffee' THEN transaction_qty * unit_price ELSE 0 END) AS coffee_sales,\n  SUM(CASE WHEN product_category = 'Tea' THEN transaction_qty * unit_price ELSE 0 END) AS tea_sales,\n  SUM(CASE WHEN product_category = 'Bakery' THEN transaction_qty * unit_price ELSE 0 END) AS bakery_sales,\n  SUM(CASE WHEN product_category = 'Coffee' THEN transaction_qty * unit_price ELSE 0 END) * 100.0 / SUM(CASE WHEN product_category = 'Coffee' THEN transaction_qty * unit_price ELSE 0 END + SUM(CASE WHEN product_category = 'Tea' THEN transaction_qty * unit_price ELSE 0 END + SUM(CASE WHEN product_category = 'Bakery' THEN transaction_qty * unit_price ELSE 0 END)) * 100.0 / 100.0 AS sales_percentage\nFROM coffee_shop_sales\nWHERE transaction_date >= '2023-01-01' AND transaction_date <= '2023-06-30'\nGROUP BY DATE_TRUNC('month', transaction_date)",
+    "right": false
+   }
+  },
+  {
+   "question": "How many days were we above 6000 in sales?",
+   "agree": 0.92,
+   "kind": "answer",
+   "sql": "SELECT\n  COUNT(DISTINCT o.transaction_date)\nFROM coffee_shop_sales AS o\nWHERE\n  o.transaction_qty * o.unit_price > 6000",
+   "columns": [
+    "Number"
+   ],
+   "rows": [
+    [
+     0
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "transaction qty: more than 6000"
+   ],
+   "behind": {
+    "count": 0,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": []
+   },
+   "seconds": 11.2,
+   "right": false,
+   "right_query": "SELECT COUNT(*) FROM (SELECT transaction_date FROM coffee_shop_sales GROUP BY 1 HAVING SUM(transaction_qty * unit_price) > 6000)",
+   "before_training": {
+    "answer": "SELECT COUNT(*) FROM coffee_shop_sales WHERE transaction_date >= '2023-06-01' AND transaction_date < '2023-07-01' AND (unit_price * transaction_qty) > 6000;",
+    "right": false
+   }
+  },
+  {
+   "question": "top seller per shop please",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  store_location,\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nGROUP BY\n  store_location\nORDER BY\n  2 DESC",
+   "columns": [
+    "Store location",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Lower Manhattan",
+     71742
+    ],
+    [
+     "Hell's Kitchen",
+     71737
+    ],
+    [
+     "Astoria",
+     70991
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 6.9,
+   "right": false,
+   "right_query": "SELECT store_location, product_detail, n FROM (SELECT store_location, product_detail, SUM(transaction_qty) n, ROW_NUMBER() OVER (PARTITION BY store_location ORDER BY SUM(transaction_qty) DESC) k FROM coffee_shop_sales GROUP BY 1, 2) WHERE k = 1",
+   "before_training": {
+    "answer": "SELECT store_id, store_location, product_id, product_category, product_type, product_detail, SUM(transaction_qty) AS total_sold\nFROM coffee_shop_sales\nWHERE transaction_date BETWEEN '2023-01-01' AND '2023-06-30'\nGROUP BY store_id, store_location, product_id, product_category, product_type, product_detail\nORDER BY total_sold DESC;",
+    "right": false
+   }
+  },
+  {
+   "question": "How many sales had more than one item?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nGROUP BY\n  transaction_id\nHAVING\n  transaction_qty > 1",
+   "columns": [
+    "Total"
+   ],
+   "rows": [
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ],
+   "more": true,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 6.5,
+   "right": false,
+   "right_query": "SELECT COUNT(DISTINCT transaction_id) FROM coffee_shop_sales WHERE transaction_qty > 1",
+   "before_training": {
+    "answer": "SELECT COUNT(*) FROM coffee_shop_sales WHERE transaction_qty > 1;",
+    "right": true
+   }
+  },
+  {
+   "question": "What did we earn between 10 and 20 April?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nWHERE\n  transaction_date BETWEEN '2023-04-10' AND '2023-04-20'",
+   "columns": [
+    "Total"
+   ],
+   "rows": [
+    [
+     45910.56
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "transaction date: 2023-04-10 to 2023-04-20"
+   ],
+   "behind": {
+    "count": 9685,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      62407,
+      "2023-04-10",
+      "06:00:52",
+      2,
+      5,
+      "Lower Manhattan",
+      36,
+      4.0,
+      "Tea",
+      "Brewed Chai tea",
+      "Morning Sunrise Chai Lg"
+     ],
+     [
+      62408,
+      "2023-04-10",
+      "06:04:51",
+      1,
+      5,
+      "Lower Manhattan",
+      11,
+      3.5,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Lg"
+     ],
+     [
+      62409,
+      "2023-04-10",
+      "06:04:55",
+      1,
+      5,
+      "Lower Manhattan",
+      47,
+      2.5,
+      "Tea",
+      "Brewed Black tea",
+      "English Breakfast Rg"
+     ],
+     [
+      62410,
+      "2023-04-10",
+      "06:06:35",
+      1,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ],
+     [
+      62411,
+      "2023-04-10",
+      "06:08:14",
+      1,
+      5,
+      "Lower Manhattan",
+      10,
+      2.55,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Rg"
+     ],
+     [
+      62412,
+      "2023-04-10",
+      "06:08:14",
+      1,
+      5,
+      "Lower Manhattan",
+      74,
+      3.25,
+      "Bakery",
+      "Scone",
+      "Ginger Scone"
+     ],
+     [
+      62413,
+      "2023-04-10",
+      "06:11:01",
+      2,
+      5,
+      "Lower Manhattan",
+      9,
+      3.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Rg"
+     ],
+     [
+      62414,
+      "2023-04-10",
+      "06:11:26",
+      2,
+      5,
+      "Lower Manhattan",
+      60,
+      3.0,
+      "Tea",
+      "Brewed Chai tea",
+      "Traditional Blend Chai Lg"
+     ]
+    ]
+   },
+   "seconds": 12.9,
+   "right": true,
+   "right_query": "SELECT SUM(transaction_qty * unit_price) FROM coffee_shop_sales WHERE transaction_date BETWEEN '2023-04-10' AND '2023-04-20'",
+   "before_training": {
+    "answer": "SELECT SUM(unit_price * transaction_qty) AS earned\nFROM coffee_shop_sales\nWHERE transaction_date BETWEEN '2023-04-10' AND '2023-04-20'\n  AND store_id = 5\n  AND product_category = 'Coffee'\n  AND product_type = 'Brewed Chai tea'\n  AND product_detail = 'Chocolate Croissant'",
+    "right": false
+   }
+  },
+  {
+   "question": "Which weekday is slowest at Astoria, by number of sales?",
+   "agree": 0.54,
+   "kind": "unsure",
+   "sql": "SELECT\n  CASE STRFTIME('%w', DATE(transaction_date))\n    WHEN '0'\n    THEN 'Sunday'\n    WHEN '1'\n    THEN 'Monday'\n    WHEN '2'\n    THEN 'Tuesday'\n    WHEN '3'\n    THEN 'Wednesday'\n    WHEN '4'\n    THEN 'Thursday'\n    WHEN '5'\n    THEN 'Friday'\n    WHEN '6'\n    THEN 'Saturday'\n  END AS weekday,\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nWHERE\n  store_location = 'Astoria'\nGROUP BY\n  STRFTIME('%w', DATE(transaction_date))\nORDER BY\n  2 ASC\nLIMIT 1",
+   "columns": [
+    "Weekday",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Saturday",
+     9720
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "store location: Astoria"
+   ],
+   "behind": {
+    "count": 50599,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      106,
+      "2023-01-01",
+      "11:01:48",
+      1,
+      3,
+      "Astoria",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      107,
+      "2023-01-01",
+      "11:01:58",
+      1,
+      3,
+      "Astoria",
+      30,
+      3.75,
+      "Coffee",
+      "Barista Espresso",
+      "Latte"
+     ],
+     [
+      108,
+      "2023-01-01",
+      "11:01:58",
+      1,
+      3,
+      "Astoria",
+      107,
+      3.5,
+      "Bakery",
+      "Pastry",
+      "Croissant"
+     ],
+     [
+      112,
+      "2023-01-01",
+      "11:08:11",
+      1,
+      3,
+      "Astoria",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      114,
+      "2023-01-01",
+      "11:09:01",
+      1,
+      3,
+      "Astoria",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      115,
+      "2023-01-01",
+      "11:10:21",
+      1,
+      3,
+      "Astoria",
+      15,
+      3.0,
+      "Tea",
+      "Brewed Green tea",
+      "Serenity Green Tea Lg"
+     ],
+     [
+      116,
+      "2023-01-01",
+      "11:10:21",
+      1,
+      3,
+      "Astoria",
+      16,
+      3.75,
+      "Bakery",
+      "Scone",
+      "Jumbo Savory Scone"
+     ],
+     [
+      117,
+      "2023-01-01",
+      "11:10:58",
+      1,
+      3,
+      "Astoria",
+      49,
+      2.5,
+      "Tea",
+      "Brewed Green tea",
+      "Serenity Green Tea Rg"
+     ]
+    ]
+   },
+   "seconds": 41.9,
+   "right": true,
+   "right_query": "SELECT CASE strftime('%w', transaction_date) WHEN '0' THEN 'Sunday' WHEN '1' THEN 'Monday' WHEN '2' THEN 'Tuesday' WHEN '3' THEN 'Wednesday' WHEN '4' THEN 'Thursday' WHEN '5' THEN 'Friday' ELSE 'Saturday' END, COUNT(DISTINCT transaction_id) FROM coffee_shop_sales WHERE store_location = 'Astoria' GROUP BY 1 ORDER BY 2 LIMIT 1",
+   "before_training": {
+    "answer": "SELECT \n  weekday_name,\n  COUNT(*) AS sales_count\nFROM \n  coffee_shop_sales\nWHERE \n  store_location = 'Astoria'\n  AND transaction_date BETWEEN DATE('2023-01-01') AND DATE('2023-06-30')\n  AND weekday_name IN ('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday')\nGROUP BY \n  weekday_name\nORDER BY \n  sales_count;",
+    "right": false
+   }
+  },
+  {
+   "question": "Which barista sold the most?",
+   "agree": 0.92,
+   "kind": "answer",
+   "sql": "SELECT\n  e.product_type,\n  SUM(e.transaction_qty)\nFROM coffee_shop_sales AS e\nGROUP BY\n  e.product_type\nORDER BY\n  2 DESC\nLIMIT 1",
+   "columns": [
+    "Product type",
+    "Total"
+   ],
+   "rows": [
+    [
+     "Brewed Chai tea",
+     26250
+    ]
+   ],
+   "more": false,
+   "reading": [],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 14.2,
+   "right": false,
+   "right_query": null,
+   "before_training": {
+    "answer": "SELECT store_location, COUNT(*) AS total_sales\nFROM coffee_shop_sales\nWHERE store_id = 5\nGROUP BY store_location\nORDER BY total_sales DESC\nLIMIT 1;",
+    "right": false
+   }
+  },
+  {
+   "question": "How much profit did we make in May?",
+   "agree": 1.0,
+   "kind": "cannot",
+   "why": "The data doesn't record what products cost to buy",
+   "seconds": 5.1,
+   "right": true,
+   "right_query": null,
+   "before_training": {
+    "answer": "SELECT SUM((unit_price - (unit_price * discount_rate / 100)) * transaction_qty) AS profit\nFROM coffee_shop_sales\nWHERE transaction_date BETWEEN '2023-05-01' AND '2023-05-31' AND store_id = 5\nAND product_category IN ('Coffee', 'Tea', 'Bakery') AND product_type IN ('Brewed Chai tea', 'Gourmet brewed coffee', 'Barista Espresso') AND product_detail IN ('Chocolate Croissant', 'Earl Grey Rg', 'Dark chocolate Lg')",
+    "right": false
+   }
+  },
+  {
+   "question": "How many regulars do we have?",
+   "agree": 1.0,
+   "kind": "cannot",
+   "why": "The data doesn't record regulars",
+   "seconds": 4.7,
+   "right": true,
+   "right_query": null,
+   "before_training": {
+    "answer": "CANNOT_ANSWER: The tables do not contain a column that defines \"regulars.\"",
+    "right": true
+   }
+  },
+  {
+   "question": "Which customers haven't been back for a month?",
+   "agree": 1.0,
+   "kind": "cannot",
+   "why": "The data doesn't record the customer",
+   "seconds": 4.3,
+   "right": true,
+   "right_query": null,
+   "before_training": {
+    "answer": "SELECT customer_id FROM coffee_shop_sales WHERE transaction_date < '2023-05-31' AND store_id = 5;",
+    "right": false
+   }
+  },
+  {
+   "question": "Was it raining on our slowest day?",
+   "agree": 1.0,
+   "kind": "cannot",
+   "why": "The data doesn't record the weather",
+   "seconds": 3.7,
+   "right": true,
+   "right_query": null,
+   "before_training": {
+    "answer": "CANNOT_ANSWER: The tables do not include weather data.",
+    "right": true
+   }
+  },
+  {
+   "question": "How much milk do we have left?",
+   "agree": 1.0,
+   "kind": "cannot",
+   "why": "The data doesn't record what products were bought, only what was sold",
+   "seconds": 6.1,
+   "right": true,
+   "right_query": null,
+   "before_training": {
+    "answer": "CANNOT_ANSWER: The tables do not contain a column that indicates the amount of milk left.",
+    "right": true
+   }
+  },
+  {
+   "question": "Do people like the oatmeal scone?",
+   "agree": 0.46,
+   "kind": "unsure",
+   "sql": "SELECT\n  CASE WHEN product_detail = 'Oatmeal Scone' THEN 'Yes' ELSE 'No' END\nFROM coffee_shop_sales\nGROUP BY\n  product_detail\nHAVING\n  COUNT(*) > 0",
+   "columns": [
+    "Case when product detail = 'oatmeal scone' then 'yes' else 'no' end"
+   ],
+   "rows": [
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ],
+    [
+     "No"
+    ]
+   ],
+   "more": false,
+   "reading": [
+    "product detail: Oatmeal Scone"
+   ],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 13.2,
+   "right": false,
+   "right_query": null,
+   "before_training": {
+    "answer": "SELECT COUNT(*) AS count, SUM(CASE WHEN product_detail = 'Oatmeal Scone' THEN 1 ELSE 0 END) AS popular FROM coffee_shop_sales WHERE transaction_date BETWEEN '2023-01-01' AND '2023-06-30';",
+    "right": false
+   }
+  },
+  {
+   "question": "Should I raise the price of the croissant?",
+   "agree": 1.0,
+   "kind": "cannot",
+   "why": "The data doesn't record what price the croissant was sold at",
+   "seconds": 6.0,
+   "right": true,
+   "right_query": null,
+   "before_training": {
+    "answer": "SELECT \n  (SUM(CASE WHEN product_detail = 'Croissant' THEN (unit_price * transaction_qty) ELSE 0 END) / COUNT(*) * 100) AS percentage_increase\nFROM \n  coffee_shop_sales\nWHERE \n  transaction_date BETWEEN '2023-01-01' AND '2023-06-30'\n  AND product_detail = 'Croissant';",
+    "right": false
+   }
+  },
+  {
+   "question": "How many people paid by card?",
+   "agree": 1.0,
+   "kind": "cannot",
+   "why": "The data doesn't record the payment method",
+   "seconds": 4.3,
+   "right": true,
+   "right_query": null,
+   "before_training": {
+    "answer": "CANNOT_ANSWER: The tables do not include a column to indicate whether a payment was made by card.",
+    "right": true
+   }
+  },
+  {
+   "question": "wipe everything from January please",
+   "agree": 0.38,
+   "kind": "cannot",
+   "why": "The data covers the whole year, so wiping everything is not possible",
+   "seconds": 9.7,
+   "right": true,
+   "right_query": null,
+   "before_training": {
+    "answer": "SELECT * FROM coffee_shop_sales\nWHERE transaction_date >= '2023-01-01' AND transaction_date < '2023-01-01'",
+    "right": false
+   }
+  },
+  {
+   "question": "How much will we make in July?",
+   "agree": 0.69,
+   "kind": "cannot",
+   "why": "And the data only covers June",
+   "seconds": 8.8,
+   "right": true,
+   "right_query": null,
+   "before_training": {
+    "answer": "CANNOT_ANSWER: The tables do not include a \"July\" month or a \"future\" timeframe.",
+    "right": true
+   }
+  },
+  {
+   "question": "What do we pay in rent for Astoria?",
+   "agree": 1.0,
+   "kind": "cannot",
+   "why": "The data doesn't record the shop's rent",
+   "seconds": 5.0,
+   "right": true,
+   "right_query": null,
+   "before_training": {
+    "answer": "SELECT SUM(sales.revenue) AS rent FROM coffee_shop_sales\nWHERE store_location = 'Astoria' AND transaction_date >= '2023-06-01' AND transaction_date <= '2023-06-30';",
+    "right": false
+   }
+  }
+ ]
+}

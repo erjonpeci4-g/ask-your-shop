@@ -12,7 +12,7 @@ class Fake:
         self.first, self.rest = first, rest
 
     def ask(self, prompts, tries=1, **k):
-        return [[self.first] if tries == 1 else (self.rest * tries)[:tries]]
+        return [[self.first] + (self.rest * tries)[:tries - 1]]
 
 
 @pytest.fixture

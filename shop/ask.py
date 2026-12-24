@@ -30,7 +30,7 @@ class Model:
     def ids(self, text):
         return self.tok.encode(text, add_special_tokens=False).ids
 
-    def ask(self, prompts, tries=1, temperature=0.0, longest=300, generator=None, usual=70):
+    def ask(self, prompts, tries=1, temperature=0.0, longest=300, generator=None, usual=70, sure_first=False):
         """prompts: [(shared, own)]. A list of `tries` answers for each. usual: how long an answer normally is."""
         known = {s: self.ids(s) for s in {p[0] for p in prompts}}
         own = [self.ids(p[1]) for p in prompts]
@@ -46,7 +46,7 @@ class Model:
                 shared.add(s)
                 size += more
             groups = [(known[s], [own[i] for i in g]) for s, g in ((s, list(g)) for s, g in groupby(part, key=lambda i: prompts[i][0]))]
-            got = write(self.model, groups, self.stop, tries, temperature, longest, max(self.room, size + longest * tries if len(part) == 1 else 0), generator)
+            got = write(self.model, groups, self.stop, tries, temperature, longest, max(self.room, size + longest * tries if len(part) == 1 else 0), generator, sure_first)
             again = []
             for i, answers in zip(part, got):
                 if any(a is None for a in answers):

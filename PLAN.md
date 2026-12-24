@@ -111,3 +111,13 @@ What it says:
 ### The app's vote
 
 Fixed before measuring it on the test shops: 12 extra tries, and an answer with under 70% agreement is marked "not sure". Dev could not choose this number (it had 6 misses, and only 2 answers fell under 70%).
+
+| 404 questions, shops never seen | Right |
+|---|---|
+| One answer, the surest | 64.4% (260) |
+| Winner of the vote | 65.8% (266) |
+| Vote winner, 70% or more agree (333) | 75.4% |
+| Vote winner, under 70% agree, marked "not sure" (71) | 21.1% |
+
+- The vote was measured with the surest answer and the 12 tries written in two passes. The app now writes them in one pass, which is the same draw but quicker.
+- The example button "Which products sold less than last month?" gave a weak vote on the example shop, so the button now says "sold less this month than last month?". The first wording stays in the hand-written test, where it was scored wrong.

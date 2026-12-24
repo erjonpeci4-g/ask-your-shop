@@ -48,8 +48,8 @@ def lay_out(groups):
 
 
 @torch.inference_mode()
-def write(model, groups, stop, tries=1, temperature=0.0, longest=300, room=12_000, generator=None):
-    """For each question, `tries` lists of ids. A try that ran out of room is None."""
+def write(model, groups, stop, tries=1, temperature=0.0, longest=300, room=12_000, generator=None, sure_first=False):
+    """For each question, `tries` lists of ids. A try that ran out of room is None. sure_first: the first try is the surest answer, not a draw."""
     dev = next(model.parameters()).device
     ids, pos, mask, ends = lay_out(groups)
     n, rows = len(ids), len(ends) * tries
@@ -69,10 +69,13 @@ def write(model, groups, stop, tries=1, temperature=0.0, longest=300, room=12_00
     live = torch.arange(rows, device=dev)
     done, out = [False] * rows, [[] for _ in range(rows)]
     stops = torch.tensor(stop, device=dev)
+    sure = torch.arange(rows, device=dev) % tries == 0 if sure_first else None
     for step in range(longest):
         logits = model.lm_head(hidden).float()
         if temperature:
             new = torch.multinomial(torch.softmax(logits / temperature, -1), 1, generator=generator)[:, 0]
+            if sure_first:
+                new = torch.where(sure[live], logits.argmax(-1), new)
         else:
             new = logits.argmax(-1)
         end = torch.isin(new, stops)

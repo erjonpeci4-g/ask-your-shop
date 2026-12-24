@@ -116,8 +116,8 @@ td{padding:7px 14px 7px 0;border-top:1.5px solid var(--grout);vertical-align:mid
 <script>
 const $ = id => document.getElementById(id)
 const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`)
-const EXAMPLES = ['Which products sold less than last month?', 'How much money did we make in May?', 'Top 5 products by sales this month?', 'Show sales by month in 2023', 'What sells best in Astoria?', 'How much profit did we make in May?']
-const OWN = ['How much did we sell last month?', 'What are our 10 best-selling products?', 'Which products sold less than last month?', 'Show sales by month this year']
+const EXAMPLES = ['Which products sold less this month than last month?', 'How much money did we make in May?', 'Top 5 products by sales this month?', 'Show sales by month in 2023', 'What sells best in Astoria?', 'How much profit did we make in May?']
+const OWN = ['How much did we sell last month?', 'What are our 10 best-selling products?', 'Which products sold less this month than last month?', 'Show sales by month this year']
 const MONTHS = 'January February March April May June July August September October November December'.split(' ')
 let S = null, busy = '', open = {}
 

@@ -46,3 +46,11 @@ def test_merged_lora_is_the_same(tmp_path):
     plain = tiny()
     lora.merge(plain, tmp_path / "x.safetensors")
     assert torch.allclose(plain(ids).logits, want, atol=1e-4)
+
+
+def test_first_try_is_the_surest():
+    model = tiny()
+    greedy = write(model, GROUPS, [96], longest=12)
+    mixed = write(model, GROUPS, [96], tries=4, temperature=1.0, longest=12, sure_first=True)
+    assert [g[0] for g in mixed] == [g[0] for g in greedy]
+    assert any(t != g[0] for g in mixed for t in g[1:])

@@ -10,7 +10,7 @@ from evals.run import judge, load
 from shop.answer import Shop, ask
 from shop.ask import Model
 
-FIRST = ["Which products sold less than last month?", "How much money did we make in May?", "Top 5 products by sales this month?", "Show sales by month in 2023",
+FIRST = ["Which products sold less this month than last month?", "How much money did we make in May?", "Top 5 products by sales this month?", "Show sales by month in 2023",
          "What sells best in Astoria?", "How much profit did we make in May?"]
 
 if __name__ == "__main__":
