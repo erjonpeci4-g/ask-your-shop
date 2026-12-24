@@ -81,3 +81,33 @@ Filled in below as they arrive.
 | 240 | 90.0% | 76 | 20 | 30 |
 
   Step 120 is kept, by the rule above. Its 95.7% is flattering: it is the best of six looks at the same 140 questions, and its neighbours scored about 90%. The fair number is the final test.
+
+### Final test, scored once on 24 December 2026
+
+One answer per question, no voting. "sft" is after supervised training. Ranges are 95%.
+
+| | Questions | base | sft | grpo | grpo minus sft |
+|---|---|---|---|---|---|
+| Kinds shown in supervised training | 250 | 21.6% (16 to 28) | 87.6% (82 to 93) | 85.2% (79 to 91) | -2.4 (-6.5 to +1.3) |
+| Kinds only rewarded in RL | 245 | 8.2% (3 to 15) | 35.9% (25 to 46) | 66.9% (56 to 77) | +31.0 (+22.5 to +40.3) |
+| Kinds never trained on | 257 | 1.2% (0 to 3) | 0.8% (0 to 2) | 1.2% (0 to 3) | +0.4 (-0.8 to +1.9) |
+| All answerable, shops never seen | 240 | 14.6% (8 to 23) | 46.7% (33 to 62) | 58.8% (44 to 74) | +12.1 (+4.2 to +21.1) |
+| All answerable, fresh versions of the training shops | 512 | 8.2% (5 to 11) | 38.5% (32 to 46) | 46.7% (39 to 54) | +8.2 (+4.0 to +12.7) |
+| Hand-written, answerable, shops never seen | 68 | 27.9% (18 to 40) | 51.5% (40 to 63) | 57.4% (46 to 69) | +5.9 (-2.9 to +14.7) |
+| Can't be answered, correctly refused | 160 | 43.1% (27 to 50) | 90.6% (79 to 95) | 81.9% (70 to 87) | -8.8 (-13.4 to -5.6) |
+| Can't be answered, hand-written | 26 | 50.0% (31 to 69) | 73.1% (54 to 88) | 53.8% (35 to 73) | -19.2 (-34.6 to -3.8) |
+| Spider dev sample | 300 | 54.7% (49 to 60) | 59.7% (54 to 65) | 60.7% (55 to 66) | +1.0 (-2.7 to +5.0) |
+| All shop questions | 980 | 16.8% (12 to 22) | 49.9% (42 to 58) | 56.1% (49 to 63) | +6.2 (+2.7 to +10.3) |
+
+What it says:
+
+- **GRPO did what it was rewarded for.** The seven kinds whose queries were never shown went from 36% to 67%.
+- **It did not generalise.** Six kinds in no training set stayed near 0% for all three models.
+- **It cost refusals.** Questions the data can't answer were refused 91% of the time before GRPO and 82% after; on the 26 hand-written ones 73% and 54%. The dev set (30 of 30 throughout) did not show this. A stronger penalty for made-up answers is the first thing to try next.
+- **On hand-written questions the gain is within the noise** (+5.9, range -2.9 to +14.7).
+- **The dev score of 95.7% was flattering,** as expected: the dev shop is simple and has none of the untrained kinds.
+- The model was not trained further after this, because the misses have now been seen.
+
+### The app's vote
+
+Fixed before measuring it on the test shops: 12 extra tries, and an answer with under 70% agreement is marked "not sure". Dev could not choose this number (it had 6 misses, and only 2 answers fell under 70%).

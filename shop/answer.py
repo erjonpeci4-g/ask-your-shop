@@ -9,7 +9,7 @@ from sqlglot import exp
 from shop.guard import Failed, Refused, connect, run
 from shop.prompt import Schema, parts, quote, read
 
-TRIES, HEAT, SURE = 12, 0.7, 0.5  # tries that vote, how freely they are written, and the share that must agree
+TRIES, HEAT, SURE = 12, 0.7, 0.7  # tries that vote, how freely they are written, and the share that must agree
 
 
 def pick_today(schema):
