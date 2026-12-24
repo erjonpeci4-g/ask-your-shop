@@ -58,6 +58,7 @@ Left out: a French bakery set, Olist and BikeStores, because their licences are 
 - **12 more training shops shaped like till exports,** added after the first supervised run. The practice shop showed the gap: 31 of its 90 shown-type questions still failed, and none of the 3,040 training queries came from a shop where a row is simply one thing sold, with no quantity and no order number. The final test sets were already fixed and were not changed or looked at.
 - **GRPO practises where there is something to learn.** Four tries at a sample of 480 questions show how often each kind goes right; questions that go right about half the time are drawn most. Trying all 3,457 questions was stopped at 54% after 46 minutes, because three other projects were waiting for the card.
 - **GRPO is planned at 240 steps,** 64 tries a step, in turns of 25 minutes with the card handed over in between. The checkpoint with the best dev score is kept.
+- **The trained add-on and the example shop are in the zip, not in Git,** because the project rules allow no weights or raw datasets there. The example file (a public CC0 dataset, 1.3 MB) was committed by mistake at first. It is out of the current version but still in the older history of this private repo.
 - **Libraries are kept offline** (`HF_HUB_OFFLINE`). Transformers tried to fetch optional code from the internet while training, which hung the first run and would have broken the promise that nothing leaves the laptop.
 
 ## Results
@@ -67,3 +68,16 @@ Filled in below as they arrive.
 - Before training, dev (149 questions, first version): 38.9%. Typical mistakes: MySQL date functions, percent of the rest instead of percent of the whole, and refusing questions the data can answer.
 - After the first supervised run (424 steps, 45 minutes), dev (140 questions): 70.7%. Shown kinds 59 of 90, never-shown kinds 10 of 20, refusals 30 of 30.
 - After the top-up with till exports (94 steps, 7 minutes), dev: 85.0%. Shown kinds 79 of 90, never-shown kinds 10 of 20, refusals 30 of 30. **This is the "after supervised training" model.**
+- GRPO, 240 steps, 15,360 tries (dev, 140 questions, measured every 40 steps):
+
+| Step | Dev | Shown kinds (90) | Rewarded only (20) | Refusals (30) |
+|---|---|---|---|---|
+| 0 | 85.0% | 79 | 10 | 30 |
+| 40 | 87.1% | 73 | 19 | 30 |
+| 80 | 90.0% | 77 | 19 | 30 |
+| **120** | **95.7%** | 84 | 20 | 30 |
+| 160 | 90.0% | 76 | 20 | 30 |
+| 200 | 87.9% | 73 | 20 | 30 |
+| 240 | 90.0% | 76 | 20 | 30 |
+
+  Step 120 is kept, by the rule above. Its 95.7% is flattering: it is the best of six looks at the same 140 questions, and its neighbours scored about 90%. The fair number is the final test.

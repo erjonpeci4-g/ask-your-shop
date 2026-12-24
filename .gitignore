@@ -5,6 +5,6 @@ __pycache__/
 data/
 models/*
 *.safetensors
-!models/ask-your-shop-lora.safetensors
 dist/
 *.log
+app/examples/*.csv.gz
