@@ -27,7 +27,7 @@ Scored once on 980 shop questions kept out of training. An answer counts only if
 
 ## Run it
 
-You need Python 3.11 or newer. An NVIDIA card with 6 GB is recommended.
+You need Python 3.11 or newer. An NVIDIA card with 6 GB is recommended: an answer then takes about 2 seconds.
 
 ```
 python start.py

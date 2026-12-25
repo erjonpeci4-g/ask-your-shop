@@ -121,3 +121,10 @@ Fixed before measuring it on the test shops: 12 extra tries, and an answer with 
 
 - The vote was measured with the surest answer and the 12 tries written in two passes. The app now writes them in one pass, which is the same draw but quicker.
 - The example button "Which products sold less than last month?" gave a weak vote on the example shop, so the button now says "sold less this month than last month?". The first wording stays in the hand-written test, where it was scored wrong.
+
+### The finished app
+
+- **Demo on the example shop:** 29 of its 42 hand-written questions came out right. Of the 13 misses, 5 were marked "not sure", 1 gave no answer and 7 were not marked. An earlier run with two passes got 30 of 42; the tries are drawn at random, so runs differ a little. The shipped `handoff/demo.json` is the last run.
+- **Speed:** 2.2 seconds per answer (median, RTX 4050 laptop, measured inside the queue). It was 11.2 before the surest answer and the 12 tries were written in one pass. The two runs were on different nights and the card's speed varied, so part of the gap may come from that.
+- **Checked in a browser** at 1600x1000 and 375x812, running from the unpacked zip: the example shop, all six examples, a refusal, a "not sure", and an own CSV file (a made-up flower shop, 1,107 sales with day-first dates). Its four example questions matched totals worked out separately in pandas.
+- **First start from an empty folder** worked in 12 minutes. The two large model files were copied in instead of downloaded, so the full 4.1 GB download has not been tried.

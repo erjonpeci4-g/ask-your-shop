@@ -42,6 +42,7 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 form{display:flex;border:4px solid var(--ink);background:var(--tile)}
 form:focus-within{box-shadow:0 0 0 4px #15181b22}
 form input{flex:1;min-width:0;border:0;padding:0 20px;height:72px;font-size:24px;font-weight:600;outline:0;background:none}
+form input:focus-visible{outline:0}
 form input::placeholder{color:#8b9398;font-weight:500}
 form .press{height:72px;padding:0 38px;font-size:22px}
 .under{display:flex;flex-wrap:wrap;gap:8px 10px;margin:16px 0 40px;align-items:center}
@@ -106,7 +107,7 @@ td{padding:7px 14px 7px 0;border-top:1.5px solid var(--grout);vertical-align:mid
     <button class="b" data-do="data" aria-expanded="false" id="name"></button>
     <button class="b" data-do="close">Change shop</button>
   </div>
-  <form id="form"><input id="q" autocomplete="off" maxlength="300" aria-label="Your question" placeholder="Which products sold less than last month?"><button class="press" id="go">Ask</button></form>
+  <form id="form"><input id="q" autocomplete="off" maxlength="300" aria-label="Your question" placeholder="Ask about your sales"><button class="press" id="go">Ask</button></form>
   <div class="data" id="data" hidden></div>
   <div class="under" id="ideas"></div>
   <div id="answers" aria-live="polite"></div>

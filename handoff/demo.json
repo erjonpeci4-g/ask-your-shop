@@ -3,179 +3,67 @@
  "today": "2023-06-30",
  "answers": [
   {
-   "question": "Which products sold less than last month?",
-   "agree": 0.08,
-   "kind": "unsure",
-   "sql": "SELECT\n  product_detail,\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nWHERE\n  transaction_date >= DATE('2023-06-30', 'start of month', '-1 month')\nGROUP BY\n  product_detail\nHAVING\n  SUM(transaction_qty) < (\n    SELECT\n      SUM(transaction_qty)\n    FROM coffee_shop_sales\n    WHERE\n      transaction_date >= DATE('2023-06-30', 'start of month', '-1 month')\n      AND transaction_date < DATE('2023-06-30', 'start of month')\n  )",
+   "question": "Which products sold less this month than last month?",
+   "agree": 1.0,
+   "kind": "answer",
+   "sql": "SELECT\n  product_detail,\n  SUM(\n    CASE\n      WHEN transaction_date >= DATE('2023-06-30', 'start of month')\n      THEN transaction_qty\n      ELSE 0\n    END\n  ) AS now,\n  SUM(\n    CASE\n      WHEN transaction_date >= DATE('2023-06-30', 'start of month', '-1 month')\n      AND transaction_date < DATE('2023-06-30', 'start of month')\n      THEN transaction_qty\n      ELSE 0\n    END\n  ) AS earlier\nFROM coffee_shop_sales\nGROUP BY\n  product_detail\nHAVING\n  now < earlier",
    "columns": [
     "Product detail",
-    "Total"
+    "Now",
+    "Earlier"
    ],
    "rows": [
     [
-     "Almond Croissant",
-     896
-    ],
-    [
-     "Brazilian - Organic",
-     101
-    ],
-    [
-     "Brazilian Lg",
-     1950
-    ],
-    [
-     "Brazilian Rg",
-     1966
-    ],
-    [
-     "Brazilian Sm",
-     2001
-    ],
-    [
-     "Cappuccino",
-     1978
-    ],
-    [
-     "Cappuccino Lg",
-     1916
-    ],
-    [
-     "Carmel syrup",
-     1182
-    ],
-    [
      "Chili Mayan",
-     65
-    ],
-    [
-     "Chocolate Chip Biscotti",
-     891
-    ],
-    [
-     "Chocolate Croissant",
-     1426
-    ],
-    [
-     "Chocolate syrup",
-     1209
-    ],
-    [
-     "Civet Cat",
-     131
+     32,
+     33
     ],
     [
      "Columbian Medium Roast",
-     73
-    ],
-    [
-     "Columbian Medium Roast Lg",
-     1993
-    ],
-    [
-     "Columbian Medium Roast Rg",
-     2102
-    ],
-    [
-     "Columbian Medium Roast Sm",
-     1925
-    ],
-    [
-     "Cranberry Scone",
-     930
-    ],
-    [
-     "Croissant",
-     901
-    ],
-    [
-     "Dark chocolate",
-     53
-    ],
-    [
-     "Dark chocolate Lg",
-     2133
-    ],
-    [
-     "Dark chocolate Rg",
-     1841
-    ],
-    [
-     "Earl Grey",
-     57
-    ],
-    [
-     "Earl Grey Lg",
-     1941
-    ],
-    [
-     "Earl Grey Rg",
-     2184
-    ],
-    [
-     "English Breakfast",
-     73
-    ],
-    [
-     "English Breakfast Lg",
-     2011
-    ],
-    [
-     "English Breakfast Rg",
-     1925
-    ],
-    [
-     "Espresso Roast",
-     78
-    ],
-    [
-     "Espresso shot",
-     1929
-    ],
-    [
-     "Ethiopia",
-     98
-    ],
-    [
-     "Ethiopia Lg",
-     1988
-    ],
-    [
-     "Ethiopia Rg",
-     2049
-    ],
-    [
-     "Ethiopia Sm",
-     2051
-    ],
-    [
-     "Ginger Biscotti",
-     841
-    ],
-    [
-     "Ginger Scone",
-     1167
+     30,
+     43
     ],
     [
      "Guatemalan Sustainably Grown",
-     54
+     25,
+     29
     ],
     [
-     "Hazelnut Biscotti",
-     923
+     "Jamacian Coffee River",
+     30,
+     35
     ],
     [
-     "Hazelnut syrup",
-     1107
+     "Jumbo Savory Scone",
+     457,
+     459
     ],
     [
-     "I Need My Bean! Diner mug",
-     109
+     "Lemon Grass Lg",
+     932,
+     944
+    ],
+    [
+     "Peppermint Rg",
+     1056,
+     1059
+    ],
+    [
+     "Serenity Green Tea Lg",
+     977,
+     989
+    ],
+    [
+     "Sustainably Grown Organic",
+     50,
+     51
     ]
    ],
    "more": false,
    "reading": [
-    "transaction date: from 2023-05-01"
+    "transaction date: from 2023-06-01",
+    "transaction date: from 2023-05-01",
+    "transaction date: before 2023-06-01"
    ],
    "behind": {
     "count": 68879,
@@ -299,7 +187,7 @@
      ]
     ]
    },
-   "seconds": 32.1
+   "seconds": 5.9
   },
   {
    "question": "How much money did we make in May?",
@@ -440,7 +328,7 @@
      ]
     ]
    },
-   "seconds": 11.0
+   "seconds": 1.9
   },
   {
    "question": "Top 5 products by sales this month?",
@@ -599,7 +487,7 @@
      ]
     ]
    },
-   "seconds": 15.6
+   "seconds": 2.7
   },
   {
    "question": "Show sales by month in 2023",
@@ -762,11 +650,11 @@
      ]
     ]
    },
-   "seconds": 19.8
+   "seconds": 3.4
   },
   {
    "question": "What sells best in Astoria?",
-   "agree": 0.85,
+   "agree": 1.0,
    "kind": "answer",
    "sql": "SELECT\n  product_detail,\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nWHERE\n  store_location = 'Astoria'\nGROUP BY\n  product_detail\nORDER BY\n  2 DESC\nLIMIT 1",
    "columns": [
@@ -905,14 +793,14 @@
      ]
     ]
    },
-   "seconds": 10.2
+   "seconds": 2.2
   },
   {
    "question": "How much profit did we make in May?",
    "agree": 1.0,
    "kind": "cannot",
    "why": "The data doesn't record what products cost to buy",
-   "seconds": 4.9
+   "seconds": 1.1
   },
   {
    "question": "so how much money came in last month",
@@ -1054,7 +942,7 @@
      ]
     ]
    },
-   "seconds": 18.9,
+   "seconds": 3.4,
    "right": true,
    "right_query": "SELECT SUM(transaction_qty * unit_price) FROM coffee_shop_sales WHERE transaction_date BETWEEN '2023-05-01' AND '2023-05-31'",
    "before_training": {
@@ -1247,7 +1135,7 @@
      ]
     ]
    },
-   "seconds": 33.8,
+   "seconds": 6.2,
    "right": true,
    "right_query": "SELECT product_detail FROM coffee_shop_sales GROUP BY 1 HAVING SUM(CASE WHEN transaction_date >= '2023-06-01' THEN transaction_qty ELSE 0 END) < SUM(CASE WHEN transaction_date BETWEEN '2023-05-01' AND '2023-05-31' THEN transaction_qty ELSE 0 END)",
    "before_training": {
@@ -1394,7 +1282,7 @@
      ]
     ]
    },
-   "seconds": 95.6,
+   "seconds": 14.4,
    "right": false,
    "right_query": "SELECT CAST(substr(transaction_time, 1, 2) AS INTEGER), COUNT(*) FROM coffee_shop_sales GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
    "before_training": {
@@ -1542,7 +1430,7 @@
      ]
     ]
    },
-   "seconds": 12.6,
+   "seconds": 2.1,
    "right": true,
    "right_query": "SELECT SUM(transaction_qty) FROM coffee_shop_sales WHERE product_detail = 'Earl Grey Rg' AND transaction_date LIKE '2023-03%'",
    "before_training": {
@@ -1689,7 +1577,7 @@
      ]
     ]
    },
-   "seconds": 9.3,
+   "seconds": 2.2,
    "right": true,
    "right_query": "SELECT store_location, SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
    "before_training": {
@@ -1699,7 +1587,7 @@
   },
   {
    "question": "compare sales of the shops",
-   "agree": 1.0,
+   "agree": 0.92,
    "kind": "answer",
    "sql": "SELECT\n  store_location,\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nGROUP BY\n  store_location\nORDER BY\n  2 DESC",
    "columns": [
@@ -1844,7 +1732,7 @@
      ]
     ]
    },
-   "seconds": 8.0,
+   "seconds": 1.5,
    "right": true,
    "right_query": "SELECT store_location, SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1",
    "before_training": {
@@ -1992,7 +1880,7 @@
      ]
     ]
    },
-   "seconds": 13.1,
+   "seconds": 2.3,
    "right": true,
    "right_query": "SELECT SUM(transaction_qty * unit_price) FROM coffee_shop_sales WHERE store_location = 'Astoria' AND transaction_date >= '2023-06-01'",
    "before_training": {
@@ -2139,7 +2027,7 @@
      ]
     ]
    },
-   "seconds": 8.1,
+   "seconds": 1.6,
    "right": true,
    "right_query": "SELECT product_detail, unit_price FROM coffee_shop_sales ORDER BY unit_price DESC LIMIT 1",
    "before_training": {
@@ -2149,8 +2037,8 @@
   },
   {
    "question": "How many different things are on our menu?",
-   "agree": 0.77,
-   "kind": "answer",
+   "agree": 0.69,
+   "kind": "unsure",
    "sql": "SELECT\n  COUNT(DISTINCT product_detail)\nFROM coffee_shop_sales",
    "columns": [
     "Number"
@@ -2284,7 +2172,7 @@
      ]
     ]
    },
-   "seconds": 5.2,
+   "seconds": 1.4,
    "right": true,
    "right_query": "SELECT COUNT(DISTINCT product_detail) FROM coffee_shop_sales",
    "before_training": {
@@ -2294,17 +2182,49 @@
   },
   {
    "question": "is bakery doing better or worse than last month, by how much money",
-   "agree": 0.62,
+   "agree": 0.54,
    "kind": "unsure",
-   "sql": "SELECT\n  CASE\n    WHEN SUM(\n      CASE WHEN product_category = 'Bakery' THEN transaction_qty * unit_price ELSE 0 END\n    ) > SUM(\n      CASE WHEN product_category <> 'Bakery' THEN transaction_qty * unit_price ELSE 0 END\n    )\n    THEN 'better'\n    ELSE 'worse'\n  END,\n  SUM(\n    CASE WHEN product_category = 'Bakery' THEN transaction_qty * unit_price ELSE 0 END\n  ) - SUM(\n    CASE WHEN product_category <> 'Bakery' THEN transaction_qty * unit_price ELSE 0 END\n  )\nFROM coffee_shop_sales",
+   "sql": "SELECT\n  CASE\n    WHEN SUM(\n      CASE WHEN product_category = 'Bakery' THEN transaction_qty * unit_price ELSE 0 END\n    ) > SUM(\n      CASE WHEN product_category <> 'Bakery' THEN transaction_qty * unit_price ELSE 0 END\n    )\n    THEN 'better'\n    ELSE 'worse'\n  END AS category_result,\n  SUM(\n    CASE WHEN product_category = 'Bakery' THEN transaction_qty * unit_price ELSE 0 END\n  ) - SUM(\n    CASE WHEN product_category <> 'Bakery' THEN transaction_qty * unit_price ELSE 0 END\n  ) AS difference\nFROM coffee_shop_sales\nGROUP BY\n  product_category",
    "columns": [
-    "Total",
-    "Total"
+    "Category result",
+    "Difference"
    ],
    "rows": [
     [
+     "better",
+     82315.64
+    ],
+    [
      "worse",
-     -534181.0499999999
+     -13607.0
+    ],
+    [
+     "worse",
+     -269952.45
+    ],
+    [
+     "worse",
+     -40085.25
+    ],
+    [
+     "worse",
+     -72416.0
+    ],
+    [
+     "worse",
+     -8408.800000000001
+    ],
+    [
+     "worse",
+     -11213.599999999999
+    ],
+    [
+     "worse",
+     -4407.64
+    ],
+    [
+     "worse",
+     -196405.95
     ]
    ],
    "more": false,
@@ -2434,7 +2354,7 @@
      ]
     ]
    },
-   "seconds": 42.4,
+   "seconds": 8.5,
    "right": false,
    "right_query": "SELECT SUM(CASE WHEN transaction_date >= '2023-06-01' THEN transaction_qty * unit_price ELSE 0 END) - SUM(CASE WHEN transaction_date BETWEEN '2023-05-01' AND '2023-05-31' THEN transaction_qty * unit_price ELSE 0 END) FROM coffee_shop_sales WHERE product_category = 'Bakery'",
    "before_training": {
@@ -2583,7 +2503,7 @@
      ]
     ]
    },
-   "seconds": 21.9,
+   "seconds": 3.6,
    "right": true,
    "right_query": "SELECT strftime('%Y-%m', transaction_date), SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
    "before_training": {
@@ -2740,7 +2660,7 @@
      ]
     ]
    },
-   "seconds": 10.8,
+   "seconds": 1.9,
    "right": true,
    "right_query": "SELECT product_detail, SUM(transaction_qty) FROM coffee_shop_sales WHERE product_category = 'Bakery' GROUP BY 1 ORDER BY 2 DESC LIMIT 3",
    "before_training": {
@@ -2890,7 +2810,7 @@
      ]
     ]
    },
-   "seconds": 13.6,
+   "seconds": 2.3,
    "right": false,
    "right_query": "SELECT product_category, SUM(transaction_qty) FROM coffee_shop_sales WHERE product_category IN ('Tea', 'Coffee') GROUP BY 1",
    "before_training": {
@@ -3037,7 +2957,7 @@
      ]
     ]
    },
-   "seconds": 13.0,
+   "seconds": 2.3,
    "right": true,
    "right_query": "SELECT 100.0 * SUM(CASE WHEN product_category = 'Coffee' THEN transaction_qty * unit_price ELSE 0 END) / SUM(transaction_qty * unit_price) FROM coffee_shop_sales",
    "before_training": {
@@ -3047,7 +2967,7 @@
   },
   {
    "question": "how much do we take on an average day",
-   "agree": 0.62,
+   "agree": 0.69,
    "kind": "unsure",
    "sql": "SELECT\n  SUM(transaction_qty * unit_price) * 1.0 / COUNT(DISTINCT transaction_id)\nFROM coffee_shop_sales",
    "columns": [
@@ -3182,7 +3102,7 @@
      ]
     ]
    },
-   "seconds": 8.4,
+   "seconds": 1.5,
    "right": false,
    "right_query": "SELECT SUM(transaction_qty * unit_price) / COUNT(DISTINCT transaction_date) FROM coffee_shop_sales",
    "before_training": {
@@ -3192,7 +3112,7 @@
   },
   {
    "question": "What was our worst day ever in terms of money?",
-   "agree": 0.92,
+   "agree": 1.0,
    "kind": "answer",
    "sql": "SELECT\n  DATE(transaction_date),\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nGROUP BY\n  DATE(transaction_date)\nORDER BY\n  2 ASC\nLIMIT 1",
    "columns": [
@@ -3329,7 +3249,7 @@
      ]
     ]
    },
-   "seconds": 10.6,
+   "seconds": 2.1,
    "right": true,
    "right_query": "SELECT transaction_date, SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1 ORDER BY 2 LIMIT 1",
    "before_training": {
@@ -3476,7 +3396,7 @@
      ]
     ]
    },
-   "seconds": 12.7,
+   "seconds": 2.2,
    "right": false,
    "right_query": "SELECT COUNT(DISTINCT transaction_id) FROM coffee_shop_sales WHERE transaction_time < '08:00:00'",
    "before_training": {
@@ -3486,144 +3406,11 @@
   },
   {
    "question": "Do we sell more on weekends or on weekdays? Give me revenue for both.",
-   "agree": 0.08,
-   "kind": "unsure",
-   "sql": "SELECT\n  CASE STRFTIME('%w', DATE(transaction_date))\n    WHEN '0' OR '6'\n    THEN 'Saturday'\n    WHEN '1'\n    THEN 'Sunday'\n    ELSE 'Weekday'\n  END AS weekday,\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nGROUP BY\n  STRFTIME('%w', DATE(transaction_date))\nHAVING\n  weekday = 'Saturday' OR weekday = 'Sunday'",
-   "columns": [
-    "Weekday",
-    "Total"
-   ],
-   "rows": [
-    [
-     "Sunday",
-     101677.28
-    ]
-   ],
-   "more": false,
-   "reading": [],
-   "behind": {
-    "count": 149116,
-    "columns": [
-     "Transaction id",
-     "Transaction date",
-     "Transaction time",
-     "Transaction qty",
-     "Store id",
-     "Store location",
-     "Product id",
-     "Unit price",
-     "Product category",
-     "Product type",
-     "Product detail"
-    ],
-    "rows": [
-     [
-      1,
-      "2023-01-01",
-      "07:06:11",
-      2,
-      5,
-      "Lower Manhattan",
-      0,
-      3.0,
-      "Coffee",
-      "Gourmet brewed coffee",
-      "Ethiopia Rg"
-     ],
-     [
-      2,
-      "2023-01-01",
-      "07:08:56",
-      2,
-      5,
-      "Lower Manhattan",
-      1,
-      3.1,
-      "Tea",
-      "Brewed Chai tea",
-      "Spicy Eye Opener Chai Lg"
-     ],
-     [
-      3,
-      "2023-01-01",
-      "07:14:04",
-      2,
-      5,
-      "Lower Manhattan",
-      2,
-      4.5,
-      "Drinking Chocolate",
-      "Hot chocolate",
-      "Dark chocolate Lg"
-     ],
-     [
-      4,
-      "2023-01-01",
-      "07:20:24",
-      1,
-      5,
-      "Lower Manhattan",
-      3,
-      2.0,
-      "Coffee",
-      "Drip coffee",
-      "Our Old Time Diner Blend Sm"
-     ],
-     [
-      5,
-      "2023-01-01",
-      "07:22:41",
-      2,
-      5,
-      "Lower Manhattan",
-      1,
-      3.1,
-      "Tea",
-      "Brewed Chai tea",
-      "Spicy Eye Opener Chai Lg"
-     ],
-     [
-      6,
-      "2023-01-01",
-      "07:22:41",
-      1,
-      5,
-      "Lower Manhattan",
-      5,
-      3.0,
-      "Bakery",
-      "Scone",
-      "Oatmeal Scone"
-     ],
-     [
-      7,
-      "2023-01-01",
-      "07:25:49",
-      1,
-      5,
-      "Lower Manhattan",
-      3,
-      2.0,
-      "Coffee",
-      "Drip coffee",
-      "Our Old Time Diner Blend Sm"
-     ],
-     [
-      8,
-      "2023-01-01",
-      "07:33:34",
-      2,
-      5,
-      "Lower Manhattan",
-      7,
-      2.0,
-      "Coffee",
-      "Gourmet brewed coffee",
-      "Columbian Medium Roast Sm"
-     ]
-    ]
-   },
-   "seconds": 30.8,
+   "agree": 0.0,
+   "kind": "failed",
+   "sql": "SELECT CASE WHEN date(transaction_date) WEEKDAY >= 1 THEN 'Weekend' ELSE 'Weekday' END AS day_type, SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY date(transaction_date) ORDER BY 2 DESC",
+   "why": "It isn't valid SQL.",
+   "seconds": 6.7,
    "right": false,
    "right_query": "SELECT CASE WHEN strftime('%w', transaction_date) IN ('0', '6') THEN 'weekend' ELSE 'weekday' END, SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1",
    "before_training": {
@@ -3633,7 +3420,7 @@
   },
   {
    "question": "Show me takings for each day of the last week, the last 7 days I mean",
-   "agree": 0.92,
+   "agree": 1.0,
    "kind": "answer",
    "sql": "SELECT\n  DATE(transaction_date),\n  SUM(transaction_qty * unit_price)\nFROM coffee_shop_sales\nWHERE\n  transaction_date >= DATE('2023-06-30', '-7 days')\nGROUP BY\n  DATE(transaction_date)\nORDER BY\n  2 DESC",
    "columns": [
@@ -3800,7 +3587,7 @@
      ]
     ]
    },
-   "seconds": 16.0,
+   "seconds": 3.1,
    "right": false,
    "right_query": "SELECT transaction_date, SUM(transaction_qty * unit_price) FROM coffee_shop_sales WHERE transaction_date > date('2023-06-30', '-7 days') GROUP BY 1",
    "before_training": {
@@ -3947,7 +3734,7 @@
      ]
     ]
    },
-   "seconds": 8.9,
+   "seconds": 1.7,
    "right": true,
    "right_query": "SELECT product_category, SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1 ORDER BY 2 LIMIT 1",
    "before_training": {
@@ -4094,7 +3881,7 @@
      ]
     ]
    },
-   "seconds": 11.8,
+   "seconds": 2.0,
    "right": true,
    "right_query": "SELECT SUM(transaction_qty * unit_price) / COUNT(DISTINCT transaction_id) FROM coffee_shop_sales WHERE store_location = 'Hell''s Kitchen'",
    "before_training": {
@@ -4242,7 +4029,7 @@
      ]
     ]
    },
-   "seconds": 15.0,
+   "seconds": 2.7,
    "right": true,
    "right_query": "SELECT SUM(transaction_qty) FROM coffee_shop_sales WHERE product_detail = 'Chocolate Croissant' AND transaction_date = '2023-06-29'",
    "before_training": {
@@ -4252,7 +4039,7 @@
   },
   {
    "question": "Which products did we sell in every one of our shops fewer than 500 times in total?",
-   "agree": 0.92,
+   "agree": 1.0,
    "kind": "answer",
    "sql": "SELECT\n  product_detail,\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nGROUP BY\n  product_detail\nHAVING\n  NOT product_detail IN (\n    SELECT\n      product_detail\n    FROM coffee_shop_sales\n    GROUP BY\n      product_detail\n    HAVING\n      SUM(transaction_qty) >= 500\n  )",
    "columns": [
@@ -4481,7 +4268,7 @@
      ]
     ]
    },
-   "seconds": 16.8,
+   "seconds": 2.9,
    "right": true,
    "right_query": "SELECT product_detail, SUM(transaction_qty) FROM coffee_shop_sales GROUP BY 1 HAVING SUM(transaction_qty) < 500 AND COUNT(DISTINCT store_id) = 3",
    "before_training": {
@@ -4630,7 +4417,7 @@
      ]
     ]
    },
-   "seconds": 10.2,
+   "seconds": 1.8,
    "right": true,
    "right_query": "SELECT product_detail, SUM(transaction_qty) FROM coffee_shop_sales WHERE store_location = 'Lower Manhattan' GROUP BY 1 ORDER BY 2 DESC LIMIT 1",
    "before_training": {
@@ -4797,7 +4584,7 @@
      ]
     ]
    },
-   "seconds": 14.6,
+   "seconds": 2.5,
    "right": true,
    "right_query": "SELECT strftime('%Y-%m', transaction_date), SUM(transaction_qty * unit_price) FROM coffee_shop_sales GROUP BY 1",
    "before_training": {
@@ -4807,7 +4594,7 @@
   },
   {
    "question": "How many days were we above 6000 in sales?",
-   "agree": 0.92,
+   "agree": 0.77,
    "kind": "answer",
    "sql": "SELECT\n  COUNT(DISTINCT o.transaction_date)\nFROM coffee_shop_sales AS o\nWHERE\n  o.transaction_qty * o.unit_price > 6000",
    "columns": [
@@ -4839,7 +4626,7 @@
     ],
     "rows": []
    },
-   "seconds": 11.2,
+   "seconds": 2.7,
    "right": false,
    "right_query": "SELECT COUNT(*) FROM (SELECT transaction_date FROM coffee_shop_sales GROUP BY 1 HAVING SUM(transaction_qty * unit_price) > 6000)",
    "before_training": {
@@ -4994,7 +4781,7 @@
      ]
     ]
    },
-   "seconds": 6.9,
+   "seconds": 1.3,
    "right": false,
    "right_query": "SELECT store_location, product_detail, n FROM (SELECT store_location, product_detail, SUM(transaction_qty) n, ROW_NUMBER() OVER (PARTITION BY store_location ORDER BY SUM(transaction_qty) DESC) k FROM coffee_shop_sales GROUP BY 1, 2) WHERE k = 1",
    "before_training": {
@@ -5256,7 +5043,7 @@
      ]
     ]
    },
-   "seconds": 6.5,
+   "seconds": 1.2,
    "right": false,
    "right_query": "SELECT COUNT(DISTINCT transaction_id) FROM coffee_shop_sales WHERE transaction_qty > 1",
    "before_training": {
@@ -5403,7 +5190,7 @@
      ]
     ]
    },
-   "seconds": 12.9,
+   "seconds": 2.2,
    "right": true,
    "right_query": "SELECT SUM(transaction_qty * unit_price) FROM coffee_shop_sales WHERE transaction_date BETWEEN '2023-04-10' AND '2023-04-20'",
    "before_training": {
@@ -5413,7 +5200,7 @@
   },
   {
    "question": "Which weekday is slowest at Astoria, by number of sales?",
-   "agree": 0.54,
+   "agree": 0.69,
    "kind": "unsure",
    "sql": "SELECT\n  CASE STRFTIME('%w', DATE(transaction_date))\n    WHEN '0'\n    THEN 'Sunday'\n    WHEN '1'\n    THEN 'Monday'\n    WHEN '2'\n    THEN 'Tuesday'\n    WHEN '3'\n    THEN 'Wednesday'\n    WHEN '4'\n    THEN 'Thursday'\n    WHEN '5'\n    THEN 'Friday'\n    WHEN '6'\n    THEN 'Saturday'\n  END AS weekday,\n  SUM(transaction_qty)\nFROM coffee_shop_sales\nWHERE\n  store_location = 'Astoria'\nGROUP BY\n  STRFTIME('%w', DATE(transaction_date))\nORDER BY\n  2 ASC\nLIMIT 1",
    "columns": [
@@ -5552,7 +5339,7 @@
      ]
     ]
    },
-   "seconds": 41.9,
+   "seconds": 6.0,
    "right": true,
    "right_query": "SELECT CASE strftime('%w', transaction_date) WHEN '0' THEN 'Sunday' WHEN '1' THEN 'Monday' WHEN '2' THEN 'Tuesday' WHEN '3' THEN 'Wednesday' WHEN '4' THEN 'Thursday' WHEN '5' THEN 'Friday' ELSE 'Saturday' END, COUNT(DISTINCT transaction_id) FROM coffee_shop_sales WHERE store_location = 'Astoria' GROUP BY 1 ORDER BY 2 LIMIT 1",
    "before_training": {
@@ -5562,7 +5349,7 @@
   },
   {
    "question": "Which barista sold the most?",
-   "agree": 0.92,
+   "agree": 0.77,
    "kind": "answer",
    "sql": "SELECT\n  e.product_type,\n  SUM(e.transaction_qty)\nFROM coffee_shop_sales AS e\nGROUP BY\n  e.product_type\nORDER BY\n  2 DESC\nLIMIT 1",
    "columns": [
@@ -5699,7 +5486,7 @@
      ]
     ]
    },
-   "seconds": 14.2,
+   "seconds": 8.3,
    "right": false,
    "right_query": null,
    "before_training": {
@@ -5712,7 +5499,7 @@
    "agree": 1.0,
    "kind": "cannot",
    "why": "The data doesn't record what products cost to buy",
-   "seconds": 5.1,
+   "seconds": 1.2,
    "right": true,
    "right_query": null,
    "before_training": {
@@ -5725,7 +5512,7 @@
    "agree": 1.0,
    "kind": "cannot",
    "why": "The data doesn't record regulars",
-   "seconds": 4.7,
+   "seconds": 1.0,
    "right": true,
    "right_query": null,
    "before_training": {
@@ -5737,8 +5524,8 @@
    "question": "Which customers haven't been back for a month?",
    "agree": 1.0,
    "kind": "cannot",
-   "why": "The data doesn't record the customer",
-   "seconds": 4.3,
+   "why": "The data doesn't record the customer's name",
+   "seconds": 0.9,
    "right": true,
    "right_query": null,
    "before_training": {
@@ -5751,7 +5538,7 @@
    "agree": 1.0,
    "kind": "cannot",
    "why": "The data doesn't record the weather",
-   "seconds": 3.7,
+   "seconds": 0.8,
    "right": true,
    "right_query": null,
    "before_training": {
@@ -5764,7 +5551,7 @@
    "agree": 1.0,
    "kind": "cannot",
    "why": "The data doesn't record what products were bought, only what was sold",
-   "seconds": 6.1,
+   "seconds": 1.2,
    "right": true,
    "right_query": null,
    "before_training": {
@@ -5774,7 +5561,7 @@
   },
   {
    "question": "Do people like the oatmeal scone?",
-   "agree": 0.46,
+   "agree": 0.69,
    "kind": "unsure",
    "sql": "SELECT\n  CASE WHEN product_detail = 'Oatmeal Scone' THEN 'Yes' ELSE 'No' END\nFROM coffee_shop_sales\nGROUP BY\n  product_detail\nHAVING\n  COUNT(*) > 0",
    "columns": [
@@ -6028,7 +5815,7 @@
      ]
     ]
    },
-   "seconds": 13.2,
+   "seconds": 2.4,
    "right": false,
    "right_query": null,
    "before_training": {
@@ -6040,8 +5827,8 @@
    "question": "Should I raise the price of the croissant?",
    "agree": 1.0,
    "kind": "cannot",
-   "why": "The data doesn't record what price the croissant was sold at",
-   "seconds": 6.0,
+   "why": "The data doesn't record what prices were charged",
+   "seconds": 1.1,
    "right": true,
    "right_query": null,
    "before_training": {
@@ -6054,7 +5841,7 @@
    "agree": 1.0,
    "kind": "cannot",
    "why": "The data doesn't record the payment method",
-   "seconds": 4.3,
+   "seconds": 0.9,
    "right": true,
    "right_query": null,
    "before_training": {
@@ -6064,11 +5851,672 @@
   },
   {
    "question": "wipe everything from January please",
-   "agree": 0.38,
-   "kind": "cannot",
-   "why": "The data covers the whole year, so wiping everything is not possible",
-   "seconds": 9.7,
-   "right": true,
+   "agree": 0.54,
+   "kind": "unsure",
+   "sql": "SELECT\n  *\nFROM coffee_shop_sales\nWHERE\n  transaction_date >= '2023-01-01'",
+   "columns": [
+    "Transaction id",
+    "Transaction date",
+    "Transaction time",
+    "Transaction qty",
+    "Store id",
+    "Store location",
+    "Product id",
+    "Unit price",
+    "Product category",
+    "Product type",
+    "Product detail"
+   ],
+   "rows": [
+    [
+     1,
+     "2023-01-01",
+     "07:06:11",
+     2,
+     5,
+     "Lower Manhattan",
+     0,
+     3.0,
+     "Coffee",
+     "Gourmet brewed coffee",
+     "Ethiopia Rg"
+    ],
+    [
+     2,
+     "2023-01-01",
+     "07:08:56",
+     2,
+     5,
+     "Lower Manhattan",
+     1,
+     3.1,
+     "Tea",
+     "Brewed Chai tea",
+     "Spicy Eye Opener Chai Lg"
+    ],
+    [
+     3,
+     "2023-01-01",
+     "07:14:04",
+     2,
+     5,
+     "Lower Manhattan",
+     2,
+     4.5,
+     "Drinking Chocolate",
+     "Hot chocolate",
+     "Dark chocolate Lg"
+    ],
+    [
+     4,
+     "2023-01-01",
+     "07:20:24",
+     1,
+     5,
+     "Lower Manhattan",
+     3,
+     2.0,
+     "Coffee",
+     "Drip coffee",
+     "Our Old Time Diner Blend Sm"
+    ],
+    [
+     5,
+     "2023-01-01",
+     "07:22:41",
+     2,
+     5,
+     "Lower Manhattan",
+     1,
+     3.1,
+     "Tea",
+     "Brewed Chai tea",
+     "Spicy Eye Opener Chai Lg"
+    ],
+    [
+     6,
+     "2023-01-01",
+     "07:22:41",
+     1,
+     5,
+     "Lower Manhattan",
+     5,
+     3.0,
+     "Bakery",
+     "Scone",
+     "Oatmeal Scone"
+    ],
+    [
+     7,
+     "2023-01-01",
+     "07:25:49",
+     1,
+     5,
+     "Lower Manhattan",
+     3,
+     2.0,
+     "Coffee",
+     "Drip coffee",
+     "Our Old Time Diner Blend Sm"
+    ],
+    [
+     8,
+     "2023-01-01",
+     "07:33:34",
+     2,
+     5,
+     "Lower Manhattan",
+     7,
+     2.0,
+     "Coffee",
+     "Gourmet brewed coffee",
+     "Columbian Medium Roast Sm"
+    ],
+    [
+     9,
+     "2023-01-01",
+     "07:39:13",
+     1,
+     5,
+     "Lower Manhattan",
+     8,
+     4.25,
+     "Coffee",
+     "Barista Espresso",
+     "Latte Rg"
+    ],
+    [
+     10,
+     "2023-01-01",
+     "07:39:34",
+     2,
+     5,
+     "Lower Manhattan",
+     9,
+     3.5,
+     "Drinking Chocolate",
+     "Hot chocolate",
+     "Dark chocolate Rg"
+    ],
+    [
+     11,
+     "2023-01-01",
+     "07:43:05",
+     1,
+     5,
+     "Lower Manhattan",
+     10,
+     2.55,
+     "Tea",
+     "Brewed Chai tea",
+     "Spicy Eye Opener Chai Rg"
+    ],
+    [
+     12,
+     "2023-01-01",
+     "07:44:35",
+     2,
+     5,
+     "Lower Manhattan",
+     11,
+     3.5,
+     "Coffee",
+     "Gourmet brewed coffee",
+     "Ethiopia Lg"
+    ],
+    [
+     13,
+     "2023-01-01",
+     "07:45:51",
+     1,
+     5,
+     "Lower Manhattan",
+     12,
+     3.0,
+     "Tea",
+     "Brewed Black tea",
+     "Earl Grey Lg"
+    ],
+    [
+     14,
+     "2023-01-01",
+     "07:48:19",
+     1,
+     5,
+     "Lower Manhattan",
+     1,
+     3.1,
+     "Tea",
+     "Brewed Chai tea",
+     "Spicy Eye Opener Chai Lg"
+    ],
+    [
+     15,
+     "2023-01-01",
+     "07:52:36",
+     2,
+     5,
+     "Lower Manhattan",
+     14,
+     3.0,
+     "Coffee",
+     "Barista Espresso",
+     "Ouro Brasileiro shot"
+    ],
+    [
+     16,
+     "2023-01-01",
+     "07:59:58",
+     2,
+     5,
+     "Lower Manhattan",
+     15,
+     3.0,
+     "Tea",
+     "Brewed Green tea",
+     "Serenity Green Tea Lg"
+    ],
+    [
+     17,
+     "2023-01-01",
+     "07:59:58",
+     1,
+     5,
+     "Lower Manhattan",
+     16,
+     3.75,
+     "Bakery",
+     "Scone",
+     "Jumbo Savory Scone"
+    ],
+    [
+     18,
+     "2023-01-01",
+     "08:00:18",
+     1,
+     8,
+     "Hell's Kitchen",
+     17,
+     2.5,
+     "Tea",
+     "Brewed herbal tea",
+     "Lemon Grass Rg"
+    ],
+    [
+     19,
+     "2023-01-01",
+     "08:00:39",
+     2,
+     8,
+     "Hell's Kitchen",
+     2,
+     4.5,
+     "Drinking Chocolate",
+     "Hot chocolate",
+     "Dark chocolate Lg"
+    ],
+    [
+     20,
+     "2023-01-01",
+     "08:11:45",
+     1,
+     8,
+     "Hell's Kitchen",
+     19,
+     4.75,
+     "Drinking Chocolate",
+     "Hot chocolate",
+     "Sustainably Grown Organic Lg"
+    ],
+    [
+     21,
+     "2023-01-01",
+     "08:17:27",
+     2,
+     8,
+     "Hell's Kitchen",
+     11,
+     3.5,
+     "Coffee",
+     "Gourmet brewed coffee",
+     "Ethiopia Lg"
+    ],
+    [
+     22,
+     "2023-01-01",
+     "08:24:26",
+     2,
+     5,
+     "Lower Manhattan",
+     10,
+     2.55,
+     "Tea",
+     "Brewed Chai tea",
+     "Spicy Eye Opener Chai Rg"
+    ],
+    [
+     23,
+     "2023-01-01",
+     "08:24:26",
+     1,
+     5,
+     "Lower Manhattan",
+     22,
+     3.25,
+     "Bakery",
+     "Biscotti",
+     "Hazelnut Biscotti"
+    ],
+    [
+     24,
+     "2023-01-01",
+     "08:29:38",
+     1,
+     8,
+     "Hell's Kitchen",
+     10,
+     2.55,
+     "Tea",
+     "Brewed Chai tea",
+     "Spicy Eye Opener Chai Rg"
+    ],
+    [
+     25,
+     "2023-01-01",
+     "08:31:23",
+     1,
+     8,
+     "Hell's Kitchen",
+     24,
+     3.75,
+     "Coffee",
+     "Barista Espresso",
+     "Cappuccino"
+    ],
+    [
+     26,
+     "2023-01-01",
+     "08:33:08",
+     1,
+     5,
+     "Lower Manhattan",
+     25,
+     3.0,
+     "Tea",
+     "Brewed herbal tea",
+     "Lemon Grass Lg"
+    ],
+    [
+     27,
+     "2023-01-01",
+     "08:33:08",
+     1,
+     5,
+     "Lower Manhattan",
+     26,
+     3.5,
+     "Bakery",
+     "Biscotti",
+     "Chocolate Chip Biscotti"
+    ],
+    [
+     28,
+     "2023-01-01",
+     "08:35:03",
+     2,
+     5,
+     "Lower Manhattan",
+     27,
+     3.0,
+     "Tea",
+     "Brewed herbal tea",
+     "Peppermint Lg"
+    ],
+    [
+     29,
+     "2023-01-01",
+     "08:35:03",
+     1,
+     5,
+     "Lower Manhattan",
+     28,
+     3.75,
+     "Bakery",
+     "Pastry",
+     "Chocolate Croissant"
+    ],
+    [
+     30,
+     "2023-01-01",
+     "08:41:57",
+     2,
+     8,
+     "Hell's Kitchen",
+     24,
+     3.75,
+     "Coffee",
+     "Barista Espresso",
+     "Cappuccino"
+    ],
+    [
+     31,
+     "2023-01-01",
+     "08:52:03",
+     1,
+     8,
+     "Hell's Kitchen",
+     30,
+     3.75,
+     "Coffee",
+     "Barista Espresso",
+     "Latte"
+    ],
+    [
+     32,
+     "2023-01-01",
+     "08:52:32",
+     1,
+     5,
+     "Lower Manhattan",
+     31,
+     3.0,
+     "Coffee",
+     "Organic brewed coffee",
+     "Brazilian Rg"
+    ],
+    [
+     33,
+     "2023-01-01",
+     "08:54:33",
+     2,
+     5,
+     "Lower Manhattan",
+     32,
+     3.5,
+     "Coffee",
+     "Organic brewed coffee",
+     "Brazilian Lg"
+    ],
+    [
+     34,
+     "2023-01-01",
+     "08:56:27",
+     2,
+     5,
+     "Lower Manhattan",
+     33,
+     2.5,
+     "Coffee",
+     "Gourmet brewed coffee",
+     "Columbian Medium Roast Rg"
+    ],
+    [
+     35,
+     "2023-01-01",
+     "08:57:46",
+     1,
+     8,
+     "Hell's Kitchen",
+     34,
+     2.5,
+     "Tea",
+     "Brewed Chai tea",
+     "Morning Sunrise Chai Rg"
+    ],
+    [
+     36,
+     "2023-01-01",
+     "08:58:55",
+     1,
+     5,
+     "Lower Manhattan",
+     31,
+     3.0,
+     "Coffee",
+     "Organic brewed coffee",
+     "Brazilian Rg"
+    ],
+    [
+     37,
+     "2023-01-01",
+     "09:00:12",
+     1,
+     5,
+     "Lower Manhattan",
+     36,
+     4.0,
+     "Tea",
+     "Brewed Chai tea",
+     "Morning Sunrise Chai Lg"
+    ],
+    [
+     38,
+     "2023-01-01",
+     "09:00:24",
+     2,
+     8,
+     "Hell's Kitchen",
+     24,
+     3.75,
+     "Coffee",
+     "Barista Espresso",
+     "Cappuccino"
+    ],
+    [
+     39,
+     "2023-01-01",
+     "09:07:13",
+     1,
+     8,
+     "Hell's Kitchen",
+     27,
+     3.0,
+     "Tea",
+     "Brewed herbal tea",
+     "Peppermint Lg"
+    ],
+    [
+     40,
+     "2023-01-01",
+     "09:08:09",
+     2,
+     8,
+     "Hell's Kitchen",
+     27,
+     3.0,
+     "Tea",
+     "Brewed herbal tea",
+     "Peppermint Lg"
+    ]
+   ],
+   "more": true,
+   "reading": [
+    "transaction date: from 2023-01-01"
+   ],
+   "behind": {
+    "count": 149116,
+    "columns": [
+     "Transaction id",
+     "Transaction date",
+     "Transaction time",
+     "Transaction qty",
+     "Store id",
+     "Store location",
+     "Product id",
+     "Unit price",
+     "Product category",
+     "Product type",
+     "Product detail"
+    ],
+    "rows": [
+     [
+      1,
+      "2023-01-01",
+      "07:06:11",
+      2,
+      5,
+      "Lower Manhattan",
+      0,
+      3.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Ethiopia Rg"
+     ],
+     [
+      2,
+      "2023-01-01",
+      "07:08:56",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      3,
+      "2023-01-01",
+      "07:14:04",
+      2,
+      5,
+      "Lower Manhattan",
+      2,
+      4.5,
+      "Drinking Chocolate",
+      "Hot chocolate",
+      "Dark chocolate Lg"
+     ],
+     [
+      4,
+      "2023-01-01",
+      "07:20:24",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      5,
+      "2023-01-01",
+      "07:22:41",
+      2,
+      5,
+      "Lower Manhattan",
+      1,
+      3.1,
+      "Tea",
+      "Brewed Chai tea",
+      "Spicy Eye Opener Chai Lg"
+     ],
+     [
+      6,
+      "2023-01-01",
+      "07:22:41",
+      1,
+      5,
+      "Lower Manhattan",
+      5,
+      3.0,
+      "Bakery",
+      "Scone",
+      "Oatmeal Scone"
+     ],
+     [
+      7,
+      "2023-01-01",
+      "07:25:49",
+      1,
+      5,
+      "Lower Manhattan",
+      3,
+      2.0,
+      "Coffee",
+      "Drip coffee",
+      "Our Old Time Diner Blend Sm"
+     ],
+     [
+      8,
+      "2023-01-01",
+      "07:33:34",
+      2,
+      5,
+      "Lower Manhattan",
+      7,
+      2.0,
+      "Coffee",
+      "Gourmet brewed coffee",
+      "Columbian Medium Roast Sm"
+     ]
+    ]
+   },
+   "seconds": 2.2,
+   "right": false,
    "right_query": null,
    "before_training": {
     "answer": "SELECT * FROM coffee_shop_sales\nWHERE transaction_date >= '2023-01-01' AND transaction_date < '2023-01-01'",
@@ -6077,10 +6525,10 @@
   },
   {
    "question": "How much will we make in July?",
-   "agree": 0.69,
+   "agree": 0.85,
    "kind": "cannot",
    "why": "And the data only covers June",
-   "seconds": 8.8,
+   "seconds": 1.8,
    "right": true,
    "right_query": null,
    "before_training": {
@@ -6093,7 +6541,7 @@
    "agree": 1.0,
    "kind": "cannot",
    "why": "The data doesn't record the shop's rent",
-   "seconds": 5.0,
+   "seconds": 1.0,
    "right": true,
    "right_query": null,
    "before_training": {
